@@ -194,9 +194,6 @@ def parsear_cancion_modular(texto_cancion: str, tipo_estructura: str) -> dict:
     for clave, pat in patrones.items():
         match = re.search(pat, limpio, re.DOTALL | re.IGNORECASE)
         secciones[clave] = limpiar_versos(match.group(1)) if match else ""
-            
-    if not secciones.get("chorus_final") and secciones.get("chorus"):
-        secciones["chorus_final"] = secciones["chorus"]
 
     return secciones
 
@@ -288,7 +285,7 @@ def regenerar_seccion_especifica(
         "post_chorus": "Post-Coro (MÁXIMO 2 LÍNEAS que recuerda la palabra clave del Coro)",
         "verse_2": "Verso 2 (Evolución de la narrativa)",
         "bridge": "Puente / Bridge (Quiebre armónico y de tempo)",
-        "chorus_final": "Coro Final (Clímax catártico con ad-libs)",
+        "chorus_final": "Coro Final (CIERRE CATÁRTICO Y EXPLOSIVO DEFINITIVO)",
         "outro": "Outro (Desvanecimiento o cierre)"
     }
     nombre_legible = nombres_seccion.get(clave_seccion, clave_seccion)
@@ -301,13 +298,21 @@ def regenerar_seccion_especifica(
     else:
         directriz_intencion = "Genera una propuesta completamente FRESCA y DIFERENTE pero fiel a la historia."
 
-    regla_post_chorus = ""
+    regla_especifica = ""
     if clave_seccion == "post_chorus":
-        regla_post_chorus = f"""
+        regla_especifica = f"""
 REGLA VITAL PARA [Post-Chorus]:
 - Debe tener OBLIGATORIAMENTE un MÁXIMO DE 2 LÍNEAS.
 - DEBE recordar y repetir la palabra clave o frase gancho del [Chorus]: "{coro_actual}".
 - Incluye arreglos vocales o ad-libs entre paréntesis (ej: "(oh-oh)", "(baby)", etc.).
+"""
+    elif clave_seccion == "chorus_final":
+        regla_especifica = f"""
+REGLA VITAL PARA [Chorus Final] (CIERRE CATÁRTICO INDEPENDIENTE):
+- NO debe ser una copia del [Chorus] normal.
+- Debe representar el CIERRE CATÁRTICO DEFINITIVO de toda la canción: la liberación máxima del conflicto, la explosión emocional o la epifanía final bajo la frecuencia {frec_info['nombre']}.
+- Incluye ad-libs vocales intensos entre paréntesis que señalen el clímax vocal (ej: "(grito desgarrado)", "(con toda la voz)", "(dejándolo ir)").
+- Máximo 4 líneas contundentes.
 """
 
     if "Simple" in modo_estilo:
@@ -328,7 +333,7 @@ MISIÓN:
 Reescribe EXCLUSIVAMENTE esta sección con este objetivo:
 {directriz_intencion}
 
-{regla_post_chorus}
+{regla_especifica}
 
 REGLAS ESTRICTAS:
 1. LONGITUD: {limite_lineas}.
@@ -365,7 +370,9 @@ Here are the finalized Spanish song lyrics:
 \"\"\"
 
 TASKS:
-1. Create a radio-ready ENGLISH TRANS-ADAPTATION (rhymed, cadence matching {min_sil}-{max_sil} syllables, scheme {rima_esquema}). DO NOT add syllable numbers.
+1. Create a radio-ready ENGLISH TRANS-ADAPTATION (rhymed, cadence matching {min_sil}-{max_sil} syllables, scheme {rima_esquema}). 
+   - Note: The [Chorus Final] MUST represent an independent cathartic, explosive climax.
+   - DO NOT add syllable numbers.
 2. Create PRODUCTION METATAGS for Suno AI / Udio (BPM, Key, Style prompt, Vocal direction).
 
 FORMAT:
@@ -571,21 +578,21 @@ if st.button("✨ Componer Canción Completa (Desglose Modular)", type="primary"
 ARQUITECTURA SIMPLE OBLIGATORIA:
 [Verse 1]: Máximo 4 líneas.
 [Chorus]: Máximo 4 líneas (gancho memorable).
-[Verse 2]: Máximo 4 líneas (evolución).
+[Verse 2]: Máximo 4 líneas (evolución de la historia).
 [Bridge]: Máximo 4 líneas (quiebre musical).
-[Chorus Final]: Máximo 4 líneas (clímax catártico).
+[Chorus Final]: Máximo 4 líneas (CIERRE CATÁRTICO INDEPENDIENTE: resolución emocional máxima con ad-libs, NO es una simple repetición del coro).
 """
                 else:
                     instruccion_secciones = """
 ARQUITECTURA AVANZADA HITMAKER OBLIGATORIA:
 [Verse 1]: Máximo 4 líneas.
-[Pre-Chorus]: De 2 a 4 líneas (tensión).
+[Pre-Chorus]: De 2 a 4 líneas (tensión anticipatoria).
 [Chorus]: Máximo 4 líneas (gancho principal explosivo).
 [Post-Chorus]: EXACTAMENTE Y MÁXIMO 2 LÍNEAS. Debe recordar y repetir la palabra clave del [Chorus] con ad-libs vocales entre paréntesis.
 [Verse 2]: Máximo 4 líneas (evolución de la historia).
 [Bridge]: Máximo 4 líneas (quiebre emocional).
-[Chorus Final]: Máximo 4 líneas (clímax con ad-libs).
-[Outro]: De 2 a 4 líneas (cierre).
+[Chorus Final]: Máximo 4 líneas (CIERRE CATÁRTICO INDEPENDIENTE: resolución emocional máxima con ad-libs, NO es una simple repetición del coro).
+[Outro]: De 2 a 4 líneas (desvanecimiento o remate).
 """
 
                 if "Simple" in modo_estilo_sel:
@@ -606,6 +613,7 @@ Compón una canción completa basada en:
 REGLAS DE ORO:
 1. PROHIBIDA LA RIMA IDÉNTICA O REPETIR LA MISMA PALABRA AL FINAL DE LOS VERSOS.
 2. PROHIBIDO poner números de sílabas entre paréntesis como (8) o (7). La letra debe estar 100% limpia para cantar.
+3. EL [Chorus Final] DEBE SER CATÁRTICO E INDEPENDIENTE: representa el punto de máxima liberación y resolución final de la historia.
 
 Entrega la canción estructurada con las etiquetas exactas de cada sección."""
 
@@ -623,7 +631,7 @@ Entrega la canción estructurada con las etiquetas exactas de cada sección."""
                 st.error(f"Error al componer: {e}")
 
 # ==============================================================
-# 12. ESTUDIO MODULAR DE CAJONES (SIN ERROR DE INSTANCIACIÓN)
+# 12. ESTUDIO MODULAR DE CAJONES
 # ==============================================================
 if st.session_state.get("secciones_cancion"):
     secs = st.session_state["secciones_cancion"]
@@ -634,7 +642,6 @@ if st.session_state.get("secciones_cancion"):
     st.caption("Cada cajón contiene sus controles independientes. Las modificaciones en Coro y Pre-Coro se sincronizan automáticamente.")
 
     def render_cajon_integrado(clave: str, icono: str, titulo: str, subtitulo: str, es_compartido: bool = False):
-        # Todo encapsulado DENTRO de un solo container nativo
         with st.container(border=True):
             col_t1, col_t2 = st.columns([3, 1])
             with col_t1:
@@ -647,12 +654,10 @@ if st.session_state.get("secciones_cancion"):
                 if es_compartido:
                     st.markdown("<div style='text-align:right;'><span style='background-color:#0284c7; color:white; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:bold;'>🔗 Vinculado</span></div>", unsafe_allow_html=True)
 
-            # Control de versión dinámica para evitar StreamlitWidgetAlreadyInstantiatedError
             ver_actual = st.session_state.get(f"ver_{clave}", 0)
             widget_key = f"txt_{clave}_{ver_actual}"
             val_actual = secs.get(clave, "")
 
-            # Text area dentro del cajón
             nuevo_texto = st.text_area(
                 label=f"Letra de {titulo}",
                 value=val_actual,
@@ -660,10 +665,8 @@ if st.session_state.get("secciones_cancion"):
                 label_visibility="collapsed",
                 key=widget_key
             )
-            # Sincronización de edición manual directa
             st.session_state["secciones_cancion"][clave] = nuevo_texto
 
-            # BOTONES DENTRO DEL MISMO CAJÓN
             b1, b2, b3 = st.columns(3)
             with b1:
                 if st.button("⚡ Potenciar", key=f"btn_pot_{clave}", use_container_width=True, help="Más gancho comercial y punch lírico"):
@@ -719,21 +722,19 @@ if st.session_state.get("secciones_cancion"):
 
     # RENDERIZADO CONDICIONAL SEGÚN ESTRUCTURA SELECCIONADA
     if tipo_est == "Simple":
-        # Estructura Simple: [Verse 1], [Chorus], [Verse 2], [Chorus], [Bridge], [Chorus] y [Chorus Final]
         render_cajon_integrado("verse_1", "🎙️", "[Verse 1]", "Máx 4 líneas • Plantea escena y conflicto", es_compartido=False)
         render_cajon_integrado("chorus", "💥", "[Chorus]", "Máx 4 líneas • Gancho central (Se repite 3 veces en la canción)", es_compartido=True)
         render_cajon_integrado("verse_2", "📖", "[Verse 2]", "Máx 4 líneas • Evolución de la historia", es_compartido=False)
         render_cajon_integrado("bridge", "⚡", "[Bridge / Puente]", "Máx 4 líneas • Quiebre musical y catarsis", es_compartido=False)
-        render_cajon_integrado("chorus_final", "🔥", "[Chorus Final]", "Máx 4 líneas • Clímax catártico de cierre", es_compartido=False)
+        render_cajon_integrado("chorus_final", "🔥", "[Chorus Final]", "Máx 4 líneas • CIERRE CATÁRTICO INDEPENDIENTE", es_compartido=False)
     else:
-        # Estructura Avanzada (Hitmaker)
         render_cajon_integrado("verse_1", "🎙️", "[Verse 1]", "Máx 4 líneas • Plantea escena y conflicto", es_compartido=False)
         render_cajon_integrado("pre_chorus", "⏳", "[Pre-Chorus]", "2 a 4 líneas • Tensión anticipatoria vinculada", es_compartido=True)
         render_cajon_integrado("chorus", "💥", "[Chorus]", "Máx 4 líneas • Gancho central vinculado", es_compartido=True)
         render_cajon_integrado("post_chorus", "🪩", "[Post-Chorus]", "MÁXIMO 2 LÍNEAS • Recuerda la palabra clave del Coro", es_compartido=True)
         render_cajon_integrado("verse_2", "📖", "[Verse 2]", "Máx 4 líneas • Evolución narrativa", es_compartido=False)
         render_cajon_integrado("bridge", "⚡", "[Bridge / Puente]", "Máx 4 líneas • Quiebre musical", es_compartido=False)
-        render_cajon_integrado("chorus_final", "🔥", "[Chorus Final]", "Máx 4 líneas • Clímax explosivo e independiente", es_compartido=False)
+        render_cajon_integrado("chorus_final", "🔥", "[Chorus Final]", "Máx 4 líneas • CIERRE CATÁRTICO INDEPENDIENTE", es_compartido=False)
         render_cajon_integrado("outro", "🚪", "[Outro]", "2 a 4 líneas • Desvanecimiento o remate", es_compartido=False)
 
     # VISTA PREVIA Y CONSOLIDACIÓN MAESTRA

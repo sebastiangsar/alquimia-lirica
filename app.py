@@ -39,21 +39,21 @@ IDEAS_COTIDIANAS = [
 # 3. MAPA DE CONCIENCIA DE HAWKINS (EMOCIÓN Y VIRALIDAD)
 # ==============================================================
 HAWKINS_SCALE = {
-    20: {"nombre": "Vergüenza (20)", "emocion": "Humillación / Desprecio", "viralidad": "84%", "color": "#7f1d1d", "psicologia": "Vulnerabilidad extrema, confesar lo innombrable."},
-    30: {"nombre": "Culpa (30)", "emocion": "Remordimiento / Castigo", "viralidad": "89%", "color": "#991b1b", "psicologia": "Baladas desgarradoras de arrepentimiento y deudas morales."},
-    50: {"nombre": "Apatía (50)", "emocion": "Desesperanza / Indiferencia", "viralidad": "80%", "color": "#9a3412", "psicologia": "Nihilismo urbano, canciones 'sad', vacío existencial compartido."},
-    75: {"nombre": "Pena / Duelo (75)", "emocion": "Tristeza / Pérdida", "viralidad": "94%", "color": "#c2410c", "psicologia": "Duelo universal, despedidas inevitables (Efecto Adele)."},
-    100: {"nombre": "Miedo (100)", "emocion": "Ansiedad / Amenaza", "viralidad": "91%", "color": "#b45309", "psicologia": "Paranoia, terror al abandono, la zozobra de quedarse solo."},
-    125: {"nombre": "Deseo / Apego (125)", "emocion": "Lujuria / Obsesión", "viralidad": "97%", "color": "#a16207", "psicologia": "Amor tóxico, sensualidad insaciable, adicción (Trap / Urbano)."},
-    150: {"nombre": "Ira / Rabia (150)", "emocion": "Resentimiento / Venganza", "viralidad": "99%", "color": "#dc2626", "psicologia": "Tiraderas viscerales, despecho furioso, cobrar traiciones."},
-    175: {"nombre": "Orgullo (175)", "emocion": "Superioridad / Egolatría", "viralidad": "95%", "color": "#e11d48", "psicologia": "Flexing, presumir logros, 'nadie creía en mí' (Hip Hop)."},
-    200: {"nombre": "Coraje (200) [Umbral]", "emocion": "Valentía / Determinación", "viralidad": "93%", "color": "#16a34a", "psicologia": "Himnos de superación personal, levantarse tras la caída."},
-    250: {"nombre": "Neutralidad (250)", "emocion": "Confianza / Desapego", "viralidad": "82%", "color": "#0d9488", "psicologia": "Cero drama, fluir con la vida, madurez despreocupada."},
-    310: {"nombre": "Voluntad (310)", "emocion": "Optimismo / Enfoque", "viralidad": "88%", "color": "#0284c7", "psicologia": "Mentalidad imparable, disciplina de hierro, fe en el proceso."},
-    350: {"nombre": "Aceptación (350)", "emocion": "Perdón / Trascendencia", "viralidad": "92%", "color": "#2563eb", "psicologia": "Cierre de ciclos en paz, soltar rencores, reconciliación íntima."},
-    400: {"nombre": "Razón / Sabiduría (400)", "emocion": "Claridad / Discernimiento", "viralidad": "85%", "color": "#4f46e5", "psicologia": "Rap consciente, metáforas reflexivas, análisis psicológico."},
-    500: {"nombre": "Amor Incondicional (500)", "emocion": "Compasión / Reverencia", "viralidad": "96%", "color": "#7c3aed", "psicologia": "Himnos atemporales de amor que erizan la piel (Coldplay)."},
-    540: {"nombre": "Alegría Serena (540)", "emocion": "Éxtasis / Celebración", "viralidad": "97%", "color": "#c026d3", "psicologia": "Euforia de vivir, fiesta contagiosa, liberación pura."},
+    20: {"nombre": "Vergüenza (20)", "emocion": "Humillación / Desprecio", "viralidad": "84%", "color": "#7f1d1d", "psicologia": "Vulnerabilidad extrema, confesar lo oculto."},
+    30: {"nombre": "Culpa (30)", "emocion": "Remordimiento / Castigo", "viralidad": "89%", "color": "#991b1b", "psicologia": "Baladas desgarradoras de arrepentimiento."},
+    50: {"nombre": "Apatía (50)", "emocion": "Desesperanza / Indiferencia", "viralidad": "80%", "color": "#9a3412", "psicologia": "Canciones 'sad', vacío existencial compartido."},
+    75: {"nombre": "Pena / Duelo (75)", "emocion": "Tristeza / Pérdida", "viralidad": "94%", "color": "#c2410c", "psicologia": "Duelo universal, despedidas inevitables (Adele)."},
+    100: {"nombre": "Miedo (100)", "emocion": "Ansiedad / Amenaza", "viralidad": "91%", "color": "#b45309", "psicologia": "Paranoia, terror al abandono y a quedarse solo."},
+    125: {"nombre": "Deseo / Apego (125)", "emocion": "Lujuria / Obsesión", "viralidad": "97%", "color": "#a16207", "psicologia": "Amor tóxico, sensualidad insaciable (Trap / Urbano)."},
+    150: {"nombre": "Ira / Rabia (150)", "emocion": "Resentimiento / Venganza", "viralidad": "99%", "color": "#dc2626", "psicologia": "Tiraderas viscerales, despecho furioso (BZRP)."},
+    175: {"nombre": "Orgullo (175)", "emocion": "Superioridad / Egolatría", "viralidad": "95%", "color": "#e11d48", "psicologia": "Flexing, presumir logros, 'nadie creía en mí'."},
+    200: {"nombre": "Coraje (200) [Umbral]", "emocion": "Valentía / Determinación", "viralidad": "93%", "color": "#16a34a", "psicologia": "Superación personal, levantarse tras la caída."},
+    250: {"nombre": "Neutralidad (250)", "emocion": "Confianza / Desapego", "viralidad": "82%", "color": "#0d9488", "psicologia": "Cero drama, fluir con la vida con madurez."},
+    310: {"nombre": "Voluntad (310)", "emocion": "Optimismo / Enfoque", "viralidad": "88%", "color": "#0284c7", "psicologia": "Mentalidad imparable, fe en el proceso."},
+    350: {"nombre": "Aceptación (350)", "emocion": "Perdón / Trascendencia", "viralidad": "92%", "color": "#2563eb", "psicologia": "Cierre de ciclos en paz, soltar rencores."},
+    400: {"nombre": "Razón / Sabiduría (400)", "emocion": "Claridad / Discernimiento", "viralidad": "85%", "color": "#4f46e5", "psicologia": "Rap consciente, metáforas profundas."},
+    500: {"nombre": "Amor Incondicional (500)", "emocion": "Compasión / Reverencia", "viralidad": "96%", "color": "#7c3aed", "psicologia": "Himnos eternos de amor que erizan la piel."},
+    540: {"nombre": "Alegría Serena (540)", "emocion": "Éxtasis / Celebración", "viralidad": "97%", "color": "#c026d3", "psicologia": "Euforia de vivir, fiesta contagiosa, liberación."},
     600: {"nombre": "Paz / Unidad (600)", "emocion": "Serenidad / Trascendencia", "viralidad": "78%", "color": "#059669", "psicologia": "Trascendencia, silencio sonoro y trance pacífico."}
 }
 
@@ -64,8 +64,8 @@ ESTADOS_INICIALES = {
     "texto_input": "",
     "historia_base": "",
     "slider_hawkins": 500,
-    "analisis_hawkins": None,
-    "secciones_cancion": None,  # Diccionario modular
+    "estructura_activa": "Avanzada",
+    "secciones_cancion": None,
     "letra_ingles_adaptada": None,
     "guia_produccion": None
 }
@@ -168,11 +168,17 @@ PREMISA BASE:
         return texto_base
 
 # ==============================================================
-# 7. PARSER MODULAR DE SECCIONES
+# 7. PARSER Y COMPILADOR SEGÚN ESTRUCTURA
 # ==============================================================
-def parsear_cancion_a_secciones(texto_cancion: str) -> dict:
-    """Divide la canción generada en un diccionario modular con claves estructuradas"""
-    limpio = re.sub(r'<think>.*?</think>', '', texto_cancion, flags=re.DOTALL).strip()
+def limpiar_versos(texto: str) -> str:
+    """Elimina residuos de razonamiento y números de sílabas entre paréntesis al final de las líneas"""
+    t = re.sub(r'<think>.*?</think>', '', texto, flags=re.DOTALL).strip()
+    # Elimina números como (8) o (7) al final de versos
+    t = re.sub(r'\s*\(\d+\)\s*$', '', t, flags=re.MULTILINE)
+    return t.strip()
+
+def parsear_cancion_modular(texto_cancion: str, tipo_estructura: str) -> dict:
+    limpio = limpiar_versos(texto_cancion)
     
     patrones = {
         "verse_1": r'\[Verse 1\](.*?)(?=\[(?:Pre-Chorus|Chorus)\]|\Z)',
@@ -188,22 +194,40 @@ def parsear_cancion_a_secciones(texto_cancion: str) -> dict:
     secciones = {}
     for clave, pat in patrones.items():
         match = re.search(pat, limpio, re.DOTALL | re.IGNORECASE)
-        if match:
-            secciones[clave] = match.group(1).strip()
-        else:
-            secciones[clave] = ""
+        secciones[clave] = limpiar_versos(match.group(1)) if match else ""
             
-    # Salvaguardas en caso de que alguna etiqueta difiera
-    if not secciones["chorus_final"] and secciones["chorus"]:
+    # Respaldo si no detectó Chorus Final
+    if not secciones.get("chorus_final") and secciones.get("chorus"):
         secciones["chorus_final"] = secciones["chorus"]
-    if not secciones["verse_1"] and len(limpio) > 30:
-        secciones["verse_1"] = limpio[:200]
-        
+
     return secciones
 
-def compilar_cancion_completa(secciones: dict) -> str:
-    """Ensambla todos los bloques modulares respetando los enlaces de Pre-Coro y Coro"""
-    return f"""[Verse 1]
+def compilar_cancion_completa(secciones: dict, tipo_estructura: str) -> str:
+    if "Simple" in tipo_estructura:
+        # Estructura Simple: [Verse 1], [Chorus], [Verse 2], [Chorus], [Bridge], [Chorus] y [Chorus Final]
+        return f"""[Verse 1]
+{secciones.get('verse_1', '')}
+
+[Chorus]
+{secciones.get('chorus', '')}
+
+[Verse 2]
+{secciones.get('verse_2', '')}
+
+[Chorus]
+{secciones.get('chorus', '')}
+
+[Bridge]
+{secciones.get('bridge', '')}
+
+[Chorus]
+{secciones.get('chorus', '')}
+
+[Chorus Final]
+{secciones.get('chorus_final', '')}""".strip()
+    else:
+        # Estructura Avanzada (Hitmaker)
+        return f"""[Verse 1]
 {secciones.get('verse_1', '')}
 
 [Pre-Chorus]
@@ -224,8 +248,14 @@ def compilar_cancion_completa(secciones: dict) -> str:
 [Chorus]
 {secciones.get('chorus', '')}
 
+[Post-Chorus]
+{secciones.get('post_chorus', '')}
+
 [Bridge]
 {secciones.get('bridge', '')}
+
+[Chorus]
+{secciones.get('chorus', '')}
 
 [Chorus Final]
 {secciones.get('chorus_final', '')}
@@ -240,72 +270,87 @@ def regenerar_seccion_especifica(
     clave_seccion: str,
     intencion: str,
     cancion_actual: dict,
+    tipo_estructura: str,
     frec_num: int,
     modo_estilo: str,
     rima_esquema: str,
     rango_silabas: tuple,
     api_key: str
 ) -> str:
-    """Reescribe únicamente un cajón garantizando coherencia con el resto de la historia"""
     client = get_groq_client(api_key)
     frec_info = HAWKINS_SCALE.get(frec_num, HAWKINS_SCALE[500])
     min_sil, max_sil = rango_silabas
-    cancion_texto_completo = compilar_cancion_completa(cancion_actual)
-    texto_actual_seccion = cancion_actual.get(clave_seccion, "")
+    cancion_texto_completo = compilar_cancion_completa(cancion_actual, tipo_estructura)
+    coro_actual = cancion_actual.get("chorus", "")
 
     nombres_seccion = {
-        "verse_1": "Verso 1 (Plantea la escena)",
-        "pre_chorus": "Pre-Coro (Tensión anticipatoria que se repite)",
+        "verse_1": "Verso 1 (Plantea la escena y el conflicto)",
+        "pre_chorus": "Pre-Coro (Tensión que anticipa el coro)",
         "chorus": "Coro (El gancho central que se repite en toda la canción)",
-        "post_chorus": "Post-Coro (Gancho rítmico de 2 líneas)",
+        "post_chorus": "Post-Coro (Gancho de MÁXIMO 2 LÍNEAS que repite la palabra clave del Coro)",
         "verse_2": "Verso 2 (Evolución de la narrativa)",
-        "bridge": "Puente / Bridge (Quiebre armónico y emocional)",
+        "bridge": "Puente / Bridge (Quiebre armónico y de tempo)",
         "chorus_final": "Coro Final (Clímax catártico con ad-libs)",
         "outro": "Outro (Desvanecimiento o cierre)"
     }
     nombre_legible = nombres_seccion.get(clave_seccion, clave_seccion)
-    limite_lineas = "EXACTAMENTE 2 LÍNEAS" if clave_seccion == "post_chorus" else "MÁXIMO 4 LÍNEAS"
+    limite_lineas = "EXACTAMENTE Y MÁXIMO 2 LÍNEAS" if clave_seccion == "post_chorus" else "MÁXIMO 4 LÍNEAS"
 
     if intencion == "potenciar":
-        directriz_intencion = "Dale mucho más PUNCH, gancho comercial, metáforas afiladas y frases contundentes que queden grabadas en la mente."
+        directriz_intencion = "Dale mucho más PUNCH, gancho comercial, contundencia y frases inolvidables."
     elif intencion == "emotivo":
-        directriz_intencion = f"Eleva al máximo la VULNERABILIDAD y la emoción psicológica hacia {frec_info['nombre']} ({frec_info['emocion']}). Que erice la piel."
-    else: # alternativa
-        directriz_intencion = "Genera una propuesta completamente FRESCA y DIFERENTE pero coherente con el argumento de la canción."
+        directriz_intencion = f"Eleva al máximo la VULNERABILIDAD emocional hacia {frec_info['nombre']} ({frec_info['emocion']}). Que erice la piel."
+    else:
+        directriz_intencion = "Genera una propuesta completamente FRESCA y DIFERENTE pero fiel a la historia."
 
-    prompt = f"""Eres un letrista y productor discográfico de élite.
+    # Regla específica para Post-Chorus
+    regla_post_chorus = ""
+    if clave_seccion == "post_chorus":
+        regla_post_chorus = f"""
+REGLA VITAL PARA [Post-Chorus]:
+- Debe tener OBLIGATORIAMENTE un MÁXIMO DE 2 LÍNEAS.
+- DEBE recordar y repetir la palabra clave o frase gancho del [Chorus]: "{coro_actual}".
+- Incluye arreglos vocales o ad-libs entre paréntesis (ej: "(oh-oh)", "(baby)", etc.).
+"""
 
-CANCIÓN ACTUAL COMPLETA (CONTEXTO DE LA HISTORIA):
+    # Directriz de estilo profunda
+    if "Simple" in modo_estilo:
+        estilo_prompt = "ESTILO SIMPLE: Lenguaje cotidiano, directo, universal y popular. Cero palabras rebuscadas. Frases claras y reales."
+    else:
+        estilo_prompt = "ESTILO DESCRIPTIVO: Poético y cinematográfico. Usa imágenes sensoriales ricas (texturas, frío/calor, objetos, luces, sombras) y metáforas elegantes sin perder el ritmo."
+
+    prompt = f"""Eres un letrista y productor musical galardonado.
+
+CANCIÓN ACTUAL COMPLETA (CONTEXTO):
 \"\"\"
 {cancion_texto_completo}
 \"\"\"
 
 SECCIÓN A REESCRIBIR: {nombre_legible}
-TEXTO ACTUAL DE ESTA SECCIÓN:
-\"\"\"{texto_actual_seccion}\"\"\"
 
 MISIÓN:
 Reescribe EXCLUSIVAMENTE esta sección con este objetivo:
 {directriz_intencion}
 
-REGLAS ESTRICTAS E INQUEBRANTABLES:
-1. LONGITUD: {limite_lineas}. Prohibido escribir versos de más.
-2. MÉTRICA: Cada verso debe tener entre {min_sil} y {max_sil} sílabas métricas reales (isosilabismo).
-3. RIMA: Esquema {rima_esquema}. PROHIBIDA la rima idéntica o muletillas al final de las líneas.
-4. ESTILO: {modo_estilo}.
-5. SALIDA: Devuelve ÚNICAMENTE los versos de la sección reescrita, sin títulos, sin corchetes, sin introducciones ni comillas.
+{regla_post_chorus}
 
-Entrega directamente los versos:"""
+REGLAS ESTRICTAS:
+1. LONGITUD: {limite_lineas}.
+2. MÉTRICA: Cada verso debe tener entre {min_sil} y {max_sil} sílabas métricas reales.
+3. RIMA: Esquema {rima_esquema}. Prohibida la rima idéntica o repetir la misma palabra al final de las líneas.
+4. {estilo_prompt}
+5. PROHIBIDO escribir anotaciones de sílabas como (8) o (7). Entrega los versos limpios.
+6. Devuelve ÚNICAMENTE los versos de la sección, sin títulos, sin corchetes ni introducciones."""
 
     salida, _ = llamar_groq_dinamico(client, [{"role": "user", "content": prompt}], temperature=0.6)
-    limpio = re.sub(r'<think>.*?</think>', '', salida, flags=re.DOTALL).strip()
-    return limpio.replace('"', '')
+    return limpiar_versos(salida)
 
 # ==============================================================
 # 9. ADAPTACIÓN AL INGLÉS & SUNO (A DEMANDA)
 # ==============================================================
 def adaptar_cancion_al_ingles_y_produccion(
     secciones_es: dict,
+    tipo_estructura: str,
     frec_num: int,
     genero_ritmo: str,
     rima_esquema: str,
@@ -314,27 +359,27 @@ def adaptar_cancion_al_ingles_y_produccion(
 ):
     client = get_groq_client(api_key)
     frec_info = HAWKINS_SCALE.get(frec_num, HAWKINS_SCALE[500])
-    cancion_es = compilar_cancion_completa(secciones_es)
+    cancion_es = compilar_cancion_completa(secciones_es, tipo_estructura)
     min_sil, max_sil = rango_silabas
 
-    prompt = f"""You are a master English lyricist and music producer.
-Here is the finalized Spanish song lyrics:
+    prompt = f"""You are a master English hit songwriter and music producer.
+Here are the finalized Spanish song lyrics:
 \"\"\"
 {cancion_es}
 \"\"\"
 
 TASKS:
-1. Create a radio-ready ENGLISH TRANS-ADAPTATION (not literal; rhymed, matching the syllable cadence of {min_sil}-{max_sil} syllables, scheme {rima_esquema}).
-2. Create PRODUCTION METATAGS for Suno AI / Udio (Style prompt, BPM, Key, vocal direction).
+1. Create a radio-ready ENGLISH TRANS-ADAPTATION (rhymed, cadence matching {min_sil}-{max_sil} syllables, scheme {rima_esquema}). DO NOT add syllable numbers.
+2. Create PRODUCTION METATAGS for Suno AI / Udio (BPM, Key, Style prompt, Vocal direction).
 
-FORMAT REQUIREMENT:
+FORMAT:
 ===INGLES===
-[Full English lyrics with section tags]
+[Full English lyrics with identical section tags]
 ===PRODUCCION===
 [BPM, Key, Suno/Udio Style Prompt, Vocal notes]"""
 
     salida, _ = llamar_groq_dinamico(client, [{"role": "user", "content": prompt}], temperature=0.5)
-    limpio = re.sub(r'<think>.*?</think>', '', salida, flags=re.DOTALL).strip()
+    limpio = limpiar_versos(salida)
 
     patron_en = re.search(r'===\s*INGL[EÉ]S\s*===\s*(.*?)(?====\s*PRODUCCI[OÓ]N\s*===|\Z)', limpio, re.DOTALL | re.IGNORECASE)
     patron_prod = re.search(r'===\s*PRODUCCI[OÓ]N\s*===\s*(.*)', limpio, re.DOTALL | re.IGNORECASE)
@@ -365,8 +410,8 @@ with st.sidebar:
     st.markdown("---")
     st.markdown("### 📘 Taller Modular de Canciones")
     st.caption(
-        "Cada cajón cuenta con botones para potenciar o hacer más emotiva esa sección específica. "
-        "Las modificaciones al Coro o Pre-Coro se sincronizan automáticamente en toda la obra."
+        "Los botones dentro de cada cajón potencian o conmueven esa sección. "
+        "Las modificaciones en Coro y Pre-Coro se sincronizan automáticamente en toda la canción."
     )
 
     if st.button("🗑️ Limpiar todo el taller"):
@@ -399,22 +444,41 @@ with col_top_b:
 texto_actual = st.text_area(
     "Escribe tu idea/historia o pega versos para componer:",
     value=st.session_state["texto_input"],
-    height=110,
+    height=100,
     placeholder="Ej: Empaqué mis cosas y salí sin decir nada... o describe tu conflicto aquí..."
 )
 st.session_state["texto_input"] = texto_actual
 if texto_actual.strip() and not st.session_state["historia_base"]:
     st.session_state["historia_base"] = texto_actual.strip()
 
-# CONTROLES ARTÍSTICOS
+# ==============================================================
+# CONTROLES ARTÍSTICOS & SELECTOR REAL DE ESTRUCTURA
+# ==============================================================
 st.markdown("##### 🎛️ Dirección Artística & Métrica")
-col_estilo, col_pov, col_rima = st.columns(3)
+col_estruct, col_estilo, col_pov = st.columns(3)
+
+with col_estruct:
+    estructura_sel = st.selectbox(
+        "Estructura de Canción:",
+        options=[
+            "Avanzada (Hitmaker Pop)",
+            "Simple (Versos - Coros - Puente - Coro Final)"
+        ],
+        index=0,
+        help="Avanzada incluye Pre-Coro y Post-Coro (máx 2 líneas). Simple va directo a versos y coros."
+    )
+    tipo_estruct_codigo = "Simple" if "Simple" in estructura_sel else "Avanzada"
+    st.session_state["estructura_activa"] = tipo_estruct_codigo
 
 with col_estilo:
     modo_estilo_sel = st.selectbox(
         "Estilo Lírico:",
-        options=["Simple (Cotidiano / Pop Directo)", "Descriptivo (Poético / Cinematográfico)"],
-        index=0
+        options=[
+            "Simple (Cotidiano / Universal / Directo)",
+            "Descriptivo (Poético / Cinematográfico)"
+        ],
+        index=0,
+        help="Simple usa palabras de todos los días. Descriptivo pinta imágenes sensoriales y metáforas visuales."
     )
 
 with col_pov:
@@ -430,23 +494,23 @@ with col_pov:
         index=0
     )
 
-with col_rima:
-    rima_sel = st.selectbox(
-        "Esquema de Rima:",
-        options=["ABAB (Alterna pop / Dinámica)", "AABB (Pareado clásico)", "ABCB (Balada tradicional)", "AAAA (Monorrima contundente)"],
-        index=0
-    )
-
-col_silabas, col_ritmo = st.columns([1, 1])
+col_silabas, col_rima, col_ritmo = st.columns([1, 1, 1])
 
 with col_silabas:
     rango_silabas_sel = st.slider(
-        "📏 Métrica por verso (Rango de sílabas):",
+        "📏 Métrica por verso (Sílabas):",
         min_value=5,
         max_value=16,
         value=(7, 12),
         step=1,
         help="Garantiza que todas las líneas se mantengan en este rango de sílabas para una cuadratura musical precisa."
+    )
+
+with col_rima:
+    rima_sel = st.selectbox(
+        "Esquema de Rima:",
+        options=["ABAB (Alterna pop)", "AABB (Pareado clásico)", "ABCB (Balada tradicional)", "AAAA (Monorrima contundente)"],
+        index=0
     )
 
 with col_ritmo:
@@ -501,133 +565,188 @@ if st.button("✨ Componer Canción Completa (Desglose Modular)", type="primary"
     elif not texto_base:
         st.warning("Ingresa una idea en el cajón superior.")
     else:
-        with st.spinner("Componiendo arquitectura de la canción en bloques modulares..."):
+        with st.spinner(f"Componiendo en Estructura {tipo_estruct_codigo} ({modo_estilo_sel})..."):
             try:
                 client = get_groq_client(api_key_activa)
                 min_sil, max_sil = rango_silabas_sel
-                prompt = f"""Eres un galardonado compositor musical y letrista pop.
-Compón una canción completa con estructura Hitmaker Pop basada en:
+
+                if tipo_estruct_codigo == "Simple":
+                    instruccion_secciones = """
+ARQUITECTURA SIMPLE OBLIGATORIA:
+[Verse 1]: Máximo 4 líneas.
+[Chorus]: Máximo 4 líneas (gancho memorable).
+[Verse 2]: Máximo 4 líneas (evolución).
+[Bridge]: Máximo 4 líneas (quiebre musical).
+[Chorus Final]: Máximo 4 líneas (clímax catártico).
+"""
+                else:
+                    instruccion_secciones = """
+ARQUITECTURA AVANZADA HITMAKER OBLIGATORIA:
+[Verse 1]: Máximo 4 líneas.
+[Pre-Chorus]: De 2 a 4 líneas (tensión).
+[Chorus]: Máximo 4 líneas (gancho principal explosivo).
+[Post-Chorus]: EXACTAMENTE Y MÁXIMO 2 LÍNEAS. Debe recordar y repetir la palabra clave del [Chorus] con ad-libs vocales entre paréntesis.
+[Verse 2]: Máximo 4 líneas (evolución de la historia).
+[Bridge]: Máximo 4 líneas (quiebre emocional).
+[Chorus Final]: Máximo 4 líneas (clímax con ad-libs).
+[Outro]: De 2 a 4 líneas (cierre).
+"""
+
+                if "Simple" in modo_estilo_sel:
+                    estilo_prompt = "ESTILO SIMPLE: Lenguaje universal, cotidiano y directo. Cero palabras rebuscadas. Directo al corazón."
+                else:
+                    estilo_prompt = "ESTILO DESCRIPTIVO: Poético y cinematográfico. Usa metáforas visuales ricas, texturas, objetos y atmósfera densa."
+
+                prompt = f"""Eres un letrista y productor discográfico de nivel mundial.
+Compón una canción completa basada en:
 - IDEA: "{texto_base}"
 - HAWKINS: {info_frec['nombre']} ({info_frec['emocion']}).
 - GÉNERO: {genero_sel} | POV: {narrativa_pov_sel} | RIMA: {rima_sel}.
-- MÉTRICA: Cada verso debe tener rigurosamente entre {min_sil} y {max_sil} sílabas métricas.
-- REGLA DE LÍNEAS:
-  [Verse 1]: Máximo 4 líneas.
-  [Pre-Chorus]: De 2 a 4 líneas.
-  [Chorus]: Máximo 4 líneas (gancho principal memorable).
-  [Post-Chorus]: EXACTAMENTE 2 LÍNEAS (gancho rítmico con ad-libs).
-  [Verse 2]: Máximo 4 líneas (evolución de la historia).
-  [Bridge]: Máximo 4 líneas (quiebre emocional).
-  [Chorus Final]: Máximo 4 líneas (clímax explosivo).
-  [Outro]: De 2 a 4 líneas.
+- MÉTRICA: Cada verso debe tener entre {min_sil} y {max_sil} sílabas métricas reales.
+- {estilo_prompt}
 
-PROHIBIDA LA RIMA IDÉNTICA O REPETIR LA MISMA PALABRA AL FINAL DE LOS VERSOS.
+{instruccion_secciones}
 
-Entrega la canción estructurada con las etiquetas exactas [Verse 1], [Pre-Chorus], [Chorus], [Post-Chorus], [Verse 2], [Bridge], [Chorus Final], [Outro]."""
+REGLAS DE ORO:
+1. PROHIBIDA LA RIMA IDÉNTICA O REPETIR LA MISMA PALABRA AL FINAL DE LOS VERSOS.
+2. PROHIBIDO poner números de sílabas entre paréntesis como (8) o (7). La letra debe estar 100% limpia para cantar.
+
+Entrega la canción estructurada con las etiquetas exactas de cada sección."""
 
                 salida_cruda, _ = llamar_groq_dinamico(client, [{"role": "user", "content": prompt}], temperature=0.6)
-                st.session_state["secciones_cancion"] = parsear_cancion_a_secciones(salida_cruda)
+                st.session_state["secciones_cancion"] = parsear_cancion_modular(salida_cruda, tipo_estruct_codigo)
                 st.session_state["letra_ingles_adaptada"] = None
                 st.session_state["guia_produccion"] = None
+                
+                # Inicializar claves de widgets para que refresquen limpiamente
+                for c, v in st.session_state["secciones_cancion"].items():
+                    st.session_state[f"txt_{c}"] = v
+                    
                 st.rerun()
             except Exception as e:
                 st.error(f"Error al componer: {e}")
 
 # ==============================================================
-# 12. ESTUDIO MODULAR DE CAJONES INTERACTIVOS (OPCIÓN A)
+# 12. ESTUDIO MODULAR DE CAJONES (BOTONES DENTRO DEL CONTENEDOR)
 # ==============================================================
 if st.session_state.get("secciones_cancion"):
     secs = st.session_state["secciones_cancion"]
+    tipo_est = st.session_state.get("estructura_activa", "Avanzada")
 
     st.markdown("---")
-    st.markdown("### 🎛️ Estudio Modular de Canción")
-    st.caption("Modifica o potencia cualquier sección de forma independiente. Las modificaciones en Coro y Pre-Coro se replican en toda la canción.")
+    st.markdown(f"### 🎛️ Estudio Modular de Canción ({tipo_est})")
+    st.caption("Cada cajón contiene sus controles independientes. Las modificaciones en Coro y Pre-Coro se sincronizan automáticamente.")
 
-    def render_cajon_seccion(clave: str, titulo: str, subtitulo: str, es_compartido: bool = False):
-        st.markdown(
-            f"""<div style="background-color: #0f172a; padding: 10px 14px; border-radius: 8px 8px 0 0; border-left: 4px solid {'#38bdf8' if es_compartido else '#10b981'}; margin-top: 14px;">
-<b>{titulo}</b> <span style="font-size: 12px; color: #94a3b8;">({subtitulo})</span>
-{'<span style="background-color: #0284c7; color: white; padding: 1px 6px; border-radius: 6px; font-size: 11px; margin-left: 6px;">Vinculado</span>' if es_compartido else ''}
-</div>""",
-            unsafe_allow_html=True
-        )
+    def render_cajon_integrado(clave: str, icono: str, titulo: str, subtitulo: str, es_compartido: bool = False):
+        # Todo encapsulado DENTRO de un solo container nativo
+        with st.container(border=True):
+            col_t1, col_t2 = st.columns([3, 1])
+            with col_t1:
+                st.markdown(
+                    f"<span style='font-size:16px; font-weight:bold;'>{icono} {titulo}</span> "
+                    f"<span style='font-size:12px; color:#94a3b8;'>({subtitulo})</span>", 
+                    unsafe_allow_html=True
+                )
+            with col_t2:
+                if es_compartido:
+                    st.markdown("<div style='text-align:right;'><span style='background-color:#0284c7; color:white; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:bold;'>🔗 Vinculado</span></div>", unsafe_allow_html=True)
 
-        # Editor de texto para edición manual directa
-        nuevo_texto = st.text_area(
-            f"Contenido de {titulo}",
-            value=secs.get(clave, ""),
-            height=95,
-            label_visibility="collapsed",
-            key=f"txt_{clave}"
-        )
-        if nuevo_texto != secs.get(clave, ""):
+            # Inicializar key si no existe
+            val_actual = secs.get(clave, "")
+            if f"txt_{clave}" not in st.session_state:
+                st.session_state[f"txt_{clave}"] = val_actual
+
+            # Text area dentro del cajón
+            nuevo_texto = st.text_area(
+                label=f"Letra de {titulo}",
+                value=st.session_state[f"txt_{clave}"],
+                height=95,
+                label_visibility="collapsed",
+                key=f"txt_{clave}"
+            )
+            # Sincronización de edición manual directa
             st.session_state["secciones_cancion"][clave] = nuevo_texto
 
-        # Botones quirúrgicos de acción
-        c1, c2, c3 = st.columns(3)
-        with c1:
-            if st.button("⚡ Potenciar", key=f"btn_pot_{clave}", use_container_width=True, help="Más gancho, punch e impacto comercial"):
-                with st.spinner(f"Potenciando {titulo}..."):
-                    res = regenerar_seccion_especifica(
-                        clave_seccion=clave,
-                        intencion="potenciar",
-                        cancion_actual=st.session_state["secciones_cancion"],
-                        frec_num=frec_seleccionada,
-                        modo_estilo=modo_estilo_sel,
-                        rima_esquema=rima_sel,
-                        rango_silabas=rango_silabas_sel,
-                        api_key=api_key_activa
-                    )
-                    st.session_state["secciones_cancion"][clave] = res
-                    st.rerun()
-        with c2:
-            if st.button("💔 Más Emotivo", key=f"btn_emo_{clave}", use_container_width=True, help="Mayor vulnerabilidad y desahogo según Hawkins"):
-                with st.spinner(f"Profundizando emoción en {titulo}..."):
-                    res = regenerar_seccion_especifica(
-                        clave_seccion=clave,
-                        intencion="emotivo",
-                        cancion_actual=st.session_state["secciones_cancion"],
-                        frec_num=frec_seleccionada,
-                        modo_estilo=modo_estilo_sel,
-                        rima_esquema=rima_sel,
-                        rango_silabas=rango_silabas_sel,
-                        api_key=api_key_activa
-                    )
-                    st.session_state["secciones_cancion"][clave] = res
-                    st.rerun()
-        with c3:
-            if st.button("🔄 Alternativa", key=f"btn_alt_{clave}", use_container_width=True, help="Otra propuesta fresca con la misma rima y métrica"):
-                with st.spinner(f"Generando alternativa para {titulo}..."):
-                    res = regenerar_seccion_especifica(
-                        clave_seccion=clave,
-                        intencion="alternativa",
-                        cancion_actual=st.session_state["secciones_cancion"],
-                        frec_num=frec_seleccionada,
-                        modo_estilo=modo_estilo_sel,
-                        rima_esquema=rima_sel,
-                        rango_silabas=rango_silabas_sel,
-                        api_key=api_key_activa
-                    )
-                    st.session_state["secciones_cancion"][clave] = res
-                    st.rerun()
+            # BOTONES DENTRO DEL MISMO CAJÓN
+            b1, b2, b3 = st.columns(3)
+            with b1:
+                if st.button("⚡ Potenciar", key=f"btn_pot_{clave}", use_container_width=True, help="Más gancho comercial y punch lírico"):
+                    with st.spinner(f"Potenciando {titulo}..."):
+                        res = regenerar_seccion_especifica(
+                            clave_seccion=clave,
+                            intencion="potenciar",
+                            cancion_actual=st.session_state["secciones_cancion"],
+                            tipo_estructura=tipo_est,
+                            frec_num=frec_seleccionada,
+                            modo_estilo=modo_estilo_sel,
+                            rima_esquema=rima_sel,
+                            rango_silabas=rango_silabas_sel,
+                            api_key=api_key_activa
+                        )
+                        st.session_state["secciones_cancion"][clave] = res
+                        st.session_state[f"txt_{clave}"] = res
+                        st.rerun()
+            with b2:
+                if st.button("💔 Más Emotivo", key=f"btn_emo_{clave}", use_container_width=True, help="Mayor vulnerabilidad según Hawkins"):
+                    with st.spinner(f"Profundizando {titulo}..."):
+                        res = regenerar_seccion_especifica(
+                            clave_seccion=clave,
+                            intencion="emotivo",
+                            cancion_actual=st.session_state["secciones_cancion"],
+                            tipo_estructura=tipo_est,
+                            frec_num=frec_seleccionada,
+                            modo_estilo=modo_estilo_sel,
+                            rima_esquema=rima_sel,
+                            rango_silabas=rango_silabas_sel,
+                            api_key=api_key_activa
+                        )
+                        st.session_state["secciones_cancion"][clave] = res
+                        st.session_state[f"txt_{clave}"] = res
+                        st.rerun()
+            with b3:
+                if st.button("🔄 Alternativa", key=f"btn_alt_{clave}", use_container_width=True, help="Otra propuesta fresca con la misma rima"):
+                    with st.spinner(f"Creando alternativa para {titulo}..."):
+                        res = regenerar_seccion_especifica(
+                            clave_seccion=clave,
+                            intencion="alternativa",
+                            cancion_actual=st.session_state["secciones_cancion"],
+                            tipo_estructura=tipo_est,
+                            frec_num=frec_seleccionada,
+                            modo_estilo=modo_estilo_sel,
+                            rima_esquema=rima_sel,
+                            rango_silabas=rango_silabas_sel,
+                            api_key=api_key_activa
+                        )
+                        st.session_state["secciones_cancion"][clave] = res
+                        st.session_state[f"txt_{clave}"] = res
+                        st.rerun()
 
-    # RENDERIZADO DE LOS 8 CAJONES
-    render_cajon_seccion("verse_1", "🎙️ [Verse 1]", "Máx 4 líneas • Plantea escena y conflicto", es_compartido=False)
-    render_cajon_seccion("pre_chorus", "⏳ [Pre-Chorus]", "2 a 4 líneas • Tensión compartida antes del coro", es_compartido=True)
-    render_cajon_seccion("chorus", "💥 [Chorus]", "Máx 4 líneas • Gancho central repetido en toda la canción", es_compartido=True)
-    render_cajon_seccion("post_chorus", "🪩 [Post-Chorus]", "Exactamente 2 líneas • Gancho rítmico bailable", es_compartido=True)
-    render_cajon_seccion("verse_2", "📖 [Verse 2]", "Máx 4 líneas • Evolución lírica de la historia", es_compartido=False)
-    render_cajon_seccion("bridge", "⚡ [Bridge / Puente]", "Máx 4 líneas • Quiebre musical y máxima catarsis", es_compartido=False)
-    render_cajon_seccion("chorus_final", "🔥 [Chorus Final]", "Máx 4 líneas • Clímax explosivo e independiente", es_compartido=False)
-    render_cajon_seccion("outro", "🚪 [Outro]", "2 a 4 líneas • Cierre o fade-out", es_compartido=False)
+    # RENDERIZADO CONDICIONAL SEGÚN ESTRUCTURA SELECCIONADA
+    if tipo_est == "Simple":
+        # Estructura Simple: [Verse 1], [Chorus], [Verse 2], [Chorus], [Bridge], [Chorus] y [Chorus Final]
+        render_cajon_integrado("verse_1", "🎙️", "[Verse 1]", "Máx 4 líneas • Plantea escena y conflicto", es_compartido=False)
+        render_cajon_integrado("chorus", "💥", "[Chorus]", "Máx 4 líneas • Gancho central (Se repite 3 veces en la canción)", es_compartido=True)
+        render_cajon_integrado("verse_2", "📖", "[Verse 2]", "Máx 4 líneas • Evolución de la historia", es_compartido=False)
+        render_cajon_integrado("bridge", "⚡", "[Bridge / Puente]", "Máx 4 líneas • Quiebre musical y catarsis", es_compartido=False)
+        render_cajon_integrado("chorus_final", "🔥", "[Chorus Final]", "Máx 4 líneas • Clímax catártico de cierre", es_compartido=False)
+    else:
+        # Estructura Avanzada (Hitmaker)
+        render_cajon_integrado("verse_1", "🎙️", "[Verse 1]", "Máx 4 líneas • Plantea escena y conflicto", es_compartido=False)
+        render_cajon_integrado("pre_chorus", "⏳", "[Pre-Chorus]", "2 a 4 líneas • Tensión anticipatoria vinculada", es_compartido=True)
+        render_cajon_integrado("chorus", "💥", "[Chorus]", "Máx 4 líneas • Gancho central vinculado", es_compartido=True)
+        render_cajon_integrado("post_chorus", "🪩", "[Post-Chorus]", "MÁXIMO 2 LÍNEAS • Recuerda la palabra clave del Coro", es_compartido=True)
+        render_cajon_integrado("verse_2", "📖", "[Verse 2]", "Máx 4 líneas • Evolución narrativa", es_compartido=False)
+        render_cajon_integrado("bridge", "⚡", "[Bridge / Puente]", "Máx 4 líneas • Quiebre musical", es_compartido=False)
+        render_cajon_integrado("chorus_final", "🔥", "[Chorus Final]", "Máx 4 líneas • Clímax explosivo e independiente", es_compartido=False)
+        render_cajon_integrado("outro", "🚪", "[Outro]", "2 a 4 líneas • Desvanecimiento o remate", es_compartido=False)
 
     # VISTA PREVIA Y CONSOLIDACIÓN MAESTRA
     st.markdown("---")
-    st.markdown("#### 🎼 Canción Completa Ensamblada (Español)")
-    cancion_final_es = compilar_cancion_completa(st.session_state["secciones_cancion"])
+    st.markdown(f"#### 🎼 Canción Completa Ensamblada ({tipo_est} - Español)")
+    cancion_final_es = compilar_cancion_completa(st.session_state["secciones_cancion"], tipo_est)
     st.code(cancion_final_es, language="markdown")
 
-    # BOTÓN PARA GENERAR VERSIÓN EN INGLÉS Y SUNO (OPCIÓN A)
+    # BOTÓN PARA GENERAR VERSIÓN EN INGLÉS Y SUNO
     st.markdown(" ")
     if st.button("🇺🇸 Adaptar Canción Definitiva al Inglés & Guía Suno/Udio", type="secondary", use_container_width=True):
         if not api_key_activa:
@@ -637,6 +756,7 @@ if st.session_state.get("secciones_cancion"):
                 try:
                     en_txt, prod_txt = adaptar_cancion_al_ingles_y_produccion(
                         secciones_es=st.session_state["secciones_cancion"],
+                        tipo_estructura=tipo_est,
                         frec_num=frec_seleccionada,
                         genero_ritmo=genero_sel,
                         rima_esquema=rima_sel,

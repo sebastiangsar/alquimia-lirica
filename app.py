@@ -259,7 +259,7 @@ def compilar_cancion_completa(secciones: dict, tipo_estructura: str) -> str:
 {secciones.get('outro', '')}""".strip()
 
 # ==============================================================
-# 8. MOTOR QUIRÚRGICO DE REGENERACIÓN POR CAJÓN
+# 8. MOTOR QUIRÚRGICO DE REGENERACIÓN POR CAJÓN (BLINDADO)
 # ==============================================================
 def regenerar_seccion_especifica(
     clave_seccion: str,
@@ -270,6 +270,7 @@ def regenerar_seccion_especifica(
     modo_estilo: str,
     rima_esquema: str,
     rango_silabas: tuple,
+    perspectiva_pov: str,
     api_key: str
 ) -> str:
     client = get_groq_client(api_key)
@@ -279,24 +280,24 @@ def regenerar_seccion_especifica(
     coro_actual = cancion_actual.get("chorus", "")
 
     nombres_seccion = {
-        "verse_1": "Verso 1 (Plantea la escena y el conflicto)",
+        "verse_1": "Verso 1 (Plantea la escena inicial y el conflicto)",
         "pre_chorus": "Pre-Coro (Tensión que anticipa el coro)",
         "chorus": "Coro (El gancho central que se repite en toda la canción)",
         "post_chorus": "Post-Coro (MÁXIMO 2 LÍNEAS que recuerda la palabra clave del Coro)",
         "verse_2": "Verso 2 (Evolución de la narrativa)",
         "bridge": "Puente / Bridge (Quiebre armónico y de tempo)",
-        "chorus_final": "Coro Final (CIERRE CATÁRTICO Y EXPLOSIVO DEFINITIVO)",
-        "outro": "Outro (Desvanecimiento o cierre)"
+        "chorus_final": "Coro Final (CIERRE CATÁRTICO Y EXPLOSIVO INDEPENDIENTE)",
+        "outro": "Outro (Desvanecimiento o remate)"
     }
     nombre_legible = nombres_seccion.get(clave_seccion, clave_seccion)
     limite_lineas = "EXACTAMENTE Y MÁXIMO 2 LÍNEAS" if clave_seccion == "post_chorus" else "MÁXIMO 4 LÍNEAS"
 
     if intencion == "potenciar":
-        directriz_intencion = "Dale mucho más PUNCH comercial, metáforas afiladas y frases contundentes e inolvidables."
+        directriz_intencion = "Dale mucho más PUNCH comercial, ganchos rítmicos, contundencia y frases memorables."
     elif intencion == "emotivo":
-        directriz_intencion = f"Eleva al máximo la VULNERABILIDAD y emoción psicológica hacia {frec_info['nombre']} ({frec_info['emocion']})."
+        directriz_intencion = f"Eleva al máximo la VULNERABILIDAD emocional hacia {frec_info['nombre']} ({frec_info['emocion']}). Que conmueva de verdad."
     else:
-        directriz_intencion = "Genera una propuesta completamente FRESCA y DIFERENTE pero fiel a la historia."
+        directriz_intencion = "Genera una propuesta completamente FRESCA, NOVEDOSA y DIFERENTE pero fiel al hilo de la historia."
 
     regla_especifica = ""
     if clave_seccion == "post_chorus":
@@ -304,25 +305,25 @@ def regenerar_seccion_especifica(
 REGLA VITAL PARA [Post-Chorus]:
 - Debe tener OBLIGATORIAMENTE un MÁXIMO DE 2 LÍNEAS.
 - DEBE recordar y repetir la palabra clave o frase gancho del [Chorus]: "{coro_actual}".
-- Incluye arreglos vocales o ad-libs entre paréntesis (ej: "(oh-oh)", "(baby)", etc.).
+- Si usas apoyos entre paréntesis, deben ser coros vocales cantables como "(oh-oh)" o "(baby)", NUNCA acotaciones como "(con ritmo)".
 """
     elif clave_seccion == "chorus_final":
         regla_especifica = f"""
 REGLA VITAL PARA [Chorus Final] (CIERRE CATÁRTICO INDEPENDIENTE):
-- NO debe ser una copia del [Chorus] normal.
-- Debe representar el CIERRE CATÁRTICO DEFINITIVO de toda la canción: la liberación máxima del conflicto, la explosión emocional o la epifanía final bajo la frecuencia {frec_info['nombre']}.
-- Incluye ad-libs vocales intensos entre paréntesis que señalen el clímax vocal (ej: "(grito desgarrado)", "(con toda la voz)", "(dejándolo ir)").
-- Máximo 4 líneas contundentes.
+- PROHIBIDO COPIAR EL CORO NORMAL O REPETIR SUS MISMAS RIMAS.
+- Debe ser el CIERRE CATÁRTICO Y EXPLOSIVO DE LA CANCIÓN: la liberación definitiva del conflicto, el estallido emocional o la redención final bajo {frec_info['nombre']}.
+- Si usas coros secundarios entre paréntesis, deben ser frases de eco cantables como "(ya no más)" o "(déjalo arder)", NUNCA direcciones escénicas como "(con furia)" o "(grito desgarrado)".
+- Máximo 4 líneas con gramática impecable y natural.
 """
 
     if "Simple" in modo_estilo:
-        estilo_prompt = "ESTILO SIMPLE: Lenguaje cotidiano, directo, universal y popular. Cero palabras rebuscadas. Frases claras y reales."
+        estilo_prompt = "ESTILO SIMPLE: Lenguaje cotidiano, directo, universal y popular. Cero palabras rebuscadas. Habla con la verdad simple de la vida diaria."
     else:
-        estilo_prompt = "ESTILO DESCRIPTIVO: Poético y cinematográfico. Usa imágenes sensoriales ricas (texturas, frío/calor, objetos, luces, sombras) y metáforas elegantes."
+        estilo_prompt = "ESTILO DESCRIPTIVO: Poético y cinematográfico. Usa imágenes sensoriales ricas (texturas, frío/calor, objetos, luces, sombras) y metáforas elegantes sin perder el ritmo cantable."
 
-    prompt = f"""Eres un letrista y productor musical galardonado.
+    prompt = f"""Eres un letrista y productor musical galardonado de élite.
 
-CANCIÓN ACTUAL COMPLETA (CONTEXTO):
+CANCIÓN ACTUAL COMPLETA (CONTEXTO GENERAL):
 \"\"\"
 {cancion_texto_completo}
 \"\"\"
@@ -335,13 +336,18 @@ Reescribe EXCLUSIVAMENTE esta sección con este objetivo:
 
 {regla_especifica}
 
-REGLAS ESTRICTAS:
+REGLAS DE ORO INQUEBRANTABLES:
 1. LONGITUD: {limite_lineas}.
-2. MÉTRICA: Cada verso debe tener entre {min_sil} y {max_sil} sílabas métricas reales.
-3. RIMA: Esquema {rima_esquema}. Prohibida la rima idéntica o muletillas repetitivas.
-4. {estilo_prompt}
-5. PROHIBIDO escribir números de sílabas como (8) o (7).
-6. Devuelve ÚNICAMENTE los versos de la sección, sin títulos, sin corchetes ni introducciones."""
+2. MÉTRICA: Cada verso debe tener rigurosamente entre {min_sil} y {max_sil} sílabas métricas reales.
+3. RIMA: Esquema {rima_esquema}. 
+   - PROHIBIDA LA RIMA IDÉNTICA O MONORRIMA: Cada línea DEBE terminar en una palabra diferente.
+   - PROHIBIDO terminar varias líneas con la misma palabra (como repetir "rompe", "grita", "fuego" al final).
+4. PERSPECTIVA: Mantén firme la perspectiva {perspectiva_pov}. No saltes entre primera y tercera persona.
+5. PROHIBIDAS LAS ACOTACIONES TEATRALES: Cero indicaciones como "(con furia)", "(grito desgarrado)", "(sin freno)". En música los paréntesis son coros cantables secundarios como "(oh-oh)" o "(ya no más)".
+6. GRAMÁTICA LIMPIA: Prohibido cortar frases de forma forzada solo para meter una rima (nada de "el silencio rompe").
+7. {estilo_prompt}
+8. PROHIBIDO escribir números de sílabas como (8) o (7).
+9. Devuelve ÚNICAMENTE los versos de la sección, sin títulos, sin corchetes ni introducciones."""
 
     salida, _ = llamar_groq_dinamico(client, [{"role": "user", "content": prompt}], temperature=0.6)
     return limpiar_versos(salida)
@@ -371,7 +377,7 @@ Here are the finalized Spanish song lyrics:
 
 TASKS:
 1. Create a radio-ready ENGLISH TRANS-ADAPTATION (rhymed, cadence matching {min_sil}-{max_sil} syllables, scheme {rima_esquema}). 
-   - Note: The [Chorus Final] MUST represent an independent cathartic, explosive climax.
+   - Note: The [Chorus Final] MUST represent an independent cathartic, explosive climax with natural sung backing ad-libs (like "(no more)", "(oh-oh)"), NEVER stage directions.
    - DO NOT add syllable numbers.
 2. Create PRODUCTION METATAGS for Suno AI / Udio (BPM, Key, Style prompt, Vocal direction).
 
@@ -580,7 +586,7 @@ ARQUITECTURA SIMPLE OBLIGATORIA:
 [Chorus]: Máximo 4 líneas (gancho memorable).
 [Verse 2]: Máximo 4 líneas (evolución de la historia).
 [Bridge]: Máximo 4 líneas (quiebre musical).
-[Chorus Final]: Máximo 4 líneas (CIERRE CATÁRTICO INDEPENDIENTE: resolución emocional máxima con ad-libs, NO es una simple repetición del coro).
+[Chorus Final]: Máximo 4 líneas (CIERRE CATÁRTICO INDEPENDIENTE: resolución emocional máxima con coros cantables secundarios como '(ya no más)' o '(oh-oh)', NO es una simple repetición del coro).
 """
                 else:
                     instruccion_secciones = """
@@ -588,10 +594,10 @@ ARQUITECTURA AVANZADA HITMAKER OBLIGATORIA:
 [Verse 1]: Máximo 4 líneas.
 [Pre-Chorus]: De 2 a 4 líneas (tensión anticipatoria).
 [Chorus]: Máximo 4 líneas (gancho principal explosivo).
-[Post-Chorus]: EXACTAMENTE Y MÁXIMO 2 LÍNEAS. Debe recordar y repetir la palabra clave del [Chorus] con ad-libs vocales entre paréntesis.
+[Post-Chorus]: EXACTAMENTE Y MÁXIMO 2 LÍNEAS. Debe recordar y repetir la palabra clave del [Chorus] con ad-libs vocales cantables como '(oh-oh)' o '(baby)'.
 [Verse 2]: Máximo 4 líneas (evolución de la historia).
 [Bridge]: Máximo 4 líneas (quiebre emocional).
-[Chorus Final]: Máximo 4 líneas (CIERRE CATÁRTICO INDEPENDIENTE: resolución emocional máxima con ad-libs, NO es una simple repetición del coro).
+[Chorus Final]: Máximo 4 líneas (CIERRE CATÁRTICO INDEPENDIENTE: resolución emocional máxima con coros cantables secundarios como '(ya no más)' o '(oh-oh)', NO es una simple repetición del coro).
 [Outro]: De 2 a 4 líneas (desvanecimiento o remate).
 """
 
@@ -610,10 +616,12 @@ Compón una canción completa basada en:
 
 {instruccion_secciones}
 
-REGLAS DE ORO:
-1. PROHIBIDA LA RIMA IDÉNTICA O REPETIR LA MISMA PALABRA AL FINAL DE LOS VERSOS.
-2. PROHIBIDO poner números de sílabas entre paréntesis como (8) o (7). La letra debe estar 100% limpia para cantar.
-3. EL [Chorus Final] DEBE SER CATÁRTICO E INDEPENDIENTE: representa el punto de máxima liberación y resolución final de la historia.
+REGLAS DE ORO OBLIGATORIAS:
+1. PROHIBIDA LA RIMA IDÉNTICA O MONORRIMA VAGA: Cada línea DEBE terminar en una palabra diferente. PROHIBIDO terminar varias líneas con la misma palabra (como 'rompe' o 'grito').
+2. PROHIBIDAS LAS ACOTACIONES TEATRALES: Cero indicaciones como '(con furia)', '(grito desgarrado)', '(sin freno)'. Solo se permiten coros cantables secundarios como '(oh-oh)' o '(ya no más)'.
+3. GRAMÁTICA NATURAL: No fuerces frases truncadas como 'el silencio rompe'.
+4. PROHIBIDO poner números de sílabas entre paréntesis como (8) o (7). La letra debe estar 100% limpia para cantar.
+5. EL [Chorus Final] DEBE SER CATÁRTICO E INDEPENDIENTE: representa el punto de máxima liberación y resolución final de la historia.
 
 Entrega la canción estructurada con las etiquetas exactas de cada sección."""
 
@@ -680,6 +688,7 @@ if st.session_state.get("secciones_cancion"):
                             modo_estilo=modo_estilo_sel,
                             rima_esquema=rima_sel,
                             rango_silabas=rango_silabas_sel,
+                            perspectiva_pov=narrativa_pov_sel,
                             api_key=api_key_activa
                         )
                         st.session_state["secciones_cancion"][clave] = res
@@ -697,6 +706,7 @@ if st.session_state.get("secciones_cancion"):
                             modo_estilo=modo_estilo_sel,
                             rima_esquema=rima_sel,
                             rango_silabas=rango_silabas_sel,
+                            perspectiva_pov=narrativa_pov_sel,
                             api_key=api_key_activa
                         )
                         st.session_state["secciones_cancion"][clave] = res
@@ -714,6 +724,7 @@ if st.session_state.get("secciones_cancion"):
                             modo_estilo=modo_estilo_sel,
                             rima_esquema=rima_sel,
                             rango_silabas=rango_silabas_sel,
+                            perspectiva_pov=narrativa_pov_sel,
                             api_key=api_key_activa
                         )
                         st.session_state["secciones_cancion"][clave] = res

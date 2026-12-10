@@ -168,12 +168,11 @@ PREMISA BASE:
         return texto_base
 
 # ==============================================================
-# 7. PARSER Y COMPILADOR SEGÚN ESTRUCTURA
+# 7. PARSER Y COMPILADOR SEGÚN ESTRUCTURA EXACTA
 # ==============================================================
 def limpiar_versos(texto: str) -> str:
-    """Elimina residuos de razonamiento y números de sílabas entre paréntesis al final de las líneas"""
+    """Elimina residuos de razonamiento y números de sílabas al final de las líneas"""
     t = re.sub(r'<think>.*?</think>', '', texto, flags=re.DOTALL).strip()
-    # Elimina números como (8) o (7) al final de versos
     t = re.sub(r'\s*\(\d+\)\s*$', '', t, flags=re.MULTILINE)
     return t.strip()
 
@@ -196,7 +195,6 @@ def parsear_cancion_modular(texto_cancion: str, tipo_estructura: str) -> dict:
         match = re.search(pat, limpio, re.DOTALL | re.IGNORECASE)
         secciones[clave] = limpiar_versos(match.group(1)) if match else ""
             
-    # Respaldo si no detectó Chorus Final
     if not secciones.get("chorus_final") and secciones.get("chorus"):
         secciones["chorus_final"] = secciones["chorus"]
 
@@ -287,7 +285,7 @@ def regenerar_seccion_especifica(
         "verse_1": "Verso 1 (Plantea la escena y el conflicto)",
         "pre_chorus": "Pre-Coro (Tensión que anticipa el coro)",
         "chorus": "Coro (El gancho central que se repite en toda la canción)",
-        "post_chorus": "Post-Coro (Gancho de MÁXIMO 2 LÍNEAS que repite la palabra clave del Coro)",
+        "post_chorus": "Post-Coro (MÁXIMO 2 LÍNEAS que recuerda la palabra clave del Coro)",
         "verse_2": "Verso 2 (Evolución de la narrativa)",
         "bridge": "Puente / Bridge (Quiebre armónico y de tempo)",
         "chorus_final": "Coro Final (Clímax catártico con ad-libs)",
@@ -297,13 +295,12 @@ def regenerar_seccion_especifica(
     limite_lineas = "EXACTAMENTE Y MÁXIMO 2 LÍNEAS" if clave_seccion == "post_chorus" else "MÁXIMO 4 LÍNEAS"
 
     if intencion == "potenciar":
-        directriz_intencion = "Dale mucho más PUNCH, gancho comercial, contundencia y frases inolvidables."
+        directriz_intencion = "Dale mucho más PUNCH comercial, metáforas afiladas y frases contundentes e inolvidables."
     elif intencion == "emotivo":
-        directriz_intencion = f"Eleva al máximo la VULNERABILIDAD emocional hacia {frec_info['nombre']} ({frec_info['emocion']}). Que erice la piel."
+        directriz_intencion = f"Eleva al máximo la VULNERABILIDAD y emoción psicológica hacia {frec_info['nombre']} ({frec_info['emocion']})."
     else:
         directriz_intencion = "Genera una propuesta completamente FRESCA y DIFERENTE pero fiel a la historia."
 
-    # Regla específica para Post-Chorus
     regla_post_chorus = ""
     if clave_seccion == "post_chorus":
         regla_post_chorus = f"""
@@ -313,11 +310,10 @@ REGLA VITAL PARA [Post-Chorus]:
 - Incluye arreglos vocales o ad-libs entre paréntesis (ej: "(oh-oh)", "(baby)", etc.).
 """
 
-    # Directriz de estilo profunda
     if "Simple" in modo_estilo:
         estilo_prompt = "ESTILO SIMPLE: Lenguaje cotidiano, directo, universal y popular. Cero palabras rebuscadas. Frases claras y reales."
     else:
-        estilo_prompt = "ESTILO DESCRIPTIVO: Poético y cinematográfico. Usa imágenes sensoriales ricas (texturas, frío/calor, objetos, luces, sombras) y metáforas elegantes sin perder el ritmo."
+        estilo_prompt = "ESTILO DESCRIPTIVO: Poético y cinematográfico. Usa imágenes sensoriales ricas (texturas, frío/calor, objetos, luces, sombras) y metáforas elegantes."
 
     prompt = f"""Eres un letrista y productor musical galardonado.
 
@@ -337,9 +333,9 @@ Reescribe EXCLUSIVAMENTE esta sección con este objetivo:
 REGLAS ESTRICTAS:
 1. LONGITUD: {limite_lineas}.
 2. MÉTRICA: Cada verso debe tener entre {min_sil} y {max_sil} sílabas métricas reales.
-3. RIMA: Esquema {rima_esquema}. Prohibida la rima idéntica o repetir la misma palabra al final de las líneas.
+3. RIMA: Esquema {rima_esquema}. Prohibida la rima idéntica o muletillas repetitivas.
 4. {estilo_prompt}
-5. PROHIBIDO escribir anotaciones de sílabas como (8) o (7). Entrega los versos limpios.
+5. PROHIBIDO escribir números de sílabas como (8) o (7).
 6. Devuelve ÚNICAMENTE los versos de la sección, sin títulos, sin corchetes ni introducciones."""
 
     salida, _ = llamar_groq_dinamico(client, [{"role": "user", "content": prompt}], temperature=0.6)
@@ -410,8 +406,8 @@ with st.sidebar:
     st.markdown("---")
     st.markdown("### 📘 Taller Modular de Canciones")
     st.caption(
-        "Los botones dentro de cada cajón potencian o conmueven esa sección. "
-        "Las modificaciones en Coro y Pre-Coro se sincronizan automáticamente en toda la canción."
+        "Los botones integrados dentro de cada cajón actualizan al instante cada sección. "
+        "Las modificaciones en Coro y Pre-Coro se sincronizan automáticamente en toda la obra."
     )
 
     if st.button("🗑️ Limpiar todo el taller"):
@@ -478,7 +474,7 @@ with col_estilo:
             "Descriptivo (Poético / Cinematográfico)"
         ],
         index=0,
-        help="Simple usa palabras de todos los días. Descriptivo pinta imágenes sensoriales y metáforas visuales."
+        help="Simple usa palabras de todos los días. Descriptivo crea imágenes sensoriales poéticas."
     )
 
 with col_pov:
@@ -618,16 +614,16 @@ Entrega la canción estructurada con las etiquetas exactas de cada sección."""
                 st.session_state["letra_ingles_adaptada"] = None
                 st.session_state["guia_produccion"] = None
                 
-                # Inicializar claves de widgets para que refresquen limpiamente
-                for c, v in st.session_state["secciones_cancion"].items():
-                    st.session_state[f"txt_{c}"] = v
+                # Incrementar contadores de versión para refresco limpio
+                for c in st.session_state["secciones_cancion"].keys():
+                    st.session_state[f"ver_{c}"] = st.session_state.get(f"ver_{c}", 0) + 1
                     
                 st.rerun()
             except Exception as e:
                 st.error(f"Error al componer: {e}")
 
 # ==============================================================
-# 12. ESTUDIO MODULAR DE CAJONES (BOTONES DENTRO DEL CONTENEDOR)
+# 12. ESTUDIO MODULAR DE CAJONES (SIN ERROR DE INSTANCIACIÓN)
 # ==============================================================
 if st.session_state.get("secciones_cancion"):
     secs = st.session_state["secciones_cancion"]
@@ -651,18 +647,18 @@ if st.session_state.get("secciones_cancion"):
                 if es_compartido:
                     st.markdown("<div style='text-align:right;'><span style='background-color:#0284c7; color:white; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:bold;'>🔗 Vinculado</span></div>", unsafe_allow_html=True)
 
-            # Inicializar key si no existe
+            # Control de versión dinámica para evitar StreamlitWidgetAlreadyInstantiatedError
+            ver_actual = st.session_state.get(f"ver_{clave}", 0)
+            widget_key = f"txt_{clave}_{ver_actual}"
             val_actual = secs.get(clave, "")
-            if f"txt_{clave}" not in st.session_state:
-                st.session_state[f"txt_{clave}"] = val_actual
 
             # Text area dentro del cajón
             nuevo_texto = st.text_area(
                 label=f"Letra de {titulo}",
-                value=st.session_state[f"txt_{clave}"],
+                value=val_actual,
                 height=95,
                 label_visibility="collapsed",
-                key=f"txt_{clave}"
+                key=widget_key
             )
             # Sincronización de edición manual directa
             st.session_state["secciones_cancion"][clave] = nuevo_texto
@@ -684,7 +680,7 @@ if st.session_state.get("secciones_cancion"):
                             api_key=api_key_activa
                         )
                         st.session_state["secciones_cancion"][clave] = res
-                        st.session_state[f"txt_{clave}"] = res
+                        st.session_state[f"ver_{clave}"] = ver_actual + 1
                         st.rerun()
             with b2:
                 if st.button("💔 Más Emotivo", key=f"btn_emo_{clave}", use_container_width=True, help="Mayor vulnerabilidad según Hawkins"):
@@ -701,7 +697,7 @@ if st.session_state.get("secciones_cancion"):
                             api_key=api_key_activa
                         )
                         st.session_state["secciones_cancion"][clave] = res
-                        st.session_state[f"txt_{clave}"] = res
+                        st.session_state[f"ver_{clave}"] = ver_actual + 1
                         st.rerun()
             with b3:
                 if st.button("🔄 Alternativa", key=f"btn_alt_{clave}", use_container_width=True, help="Otra propuesta fresca con la misma rima"):
@@ -718,7 +714,7 @@ if st.session_state.get("secciones_cancion"):
                             api_key=api_key_activa
                         )
                         st.session_state["secciones_cancion"][clave] = res
-                        st.session_state[f"txt_{clave}"] = res
+                        st.session_state[f"ver_{clave}"] = ver_actual + 1
                         st.rerun()
 
     # RENDERIZADO CONDICIONAL SEGÚN ESTRUCTURA SELECCIONADA

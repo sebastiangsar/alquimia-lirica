@@ -70,7 +70,8 @@ ESTADOS_INICIALES = {
     "guia_produccion": None,
     "lluvia_ideas_activas": None,
     "toggle_prechorus_repetir": False,
-    "toggle_chorus_l1_l3": False
+    "toggle_chorus_l1_l3": False,
+    "nivel_recursos": "2. Equilibrado (Hitmaker Pop)"
 }
 for key, val in ESTADOS_INICIALES.items():
     if key not in st.session_state:
@@ -171,7 +172,6 @@ PREMISA BASE:
         return texto_base
 
 def generar_lluvia_10_ideas(tema_base: str, api_key: str):
-    """Genera 10 ángulos emocionales distintos basados en la escala Hawkins"""
     client = get_groq_client(api_key)
     prompt = f"""Eres un director creativo y compositor musical de élite.
 El usuario tiene esta idea o tema semilla:
@@ -210,7 +210,6 @@ Responde ÚNICAMENTE con un objeto JSON con una clave "ideas" que contenga un ar
 # 7. PARSER Y COMPILADOR SEGÚN ESTRUCTURA EXACTA
 # ==============================================================
 def limpiar_versos(texto: str) -> str:
-    """Elimina residuos de razonamiento y números de sílabas al final de las líneas"""
     t = re.sub(r'<think>.*?</think>', '', texto, flags=re.DOTALL).strip()
     t = re.sub(r'\s*\(\d+\)\s*$', '', t, flags=re.MULTILINE)
     return t.strip()
@@ -295,38 +294,75 @@ def compilar_cancion_completa(secciones: dict, tipo_estructura: str) -> str:
 [Outro]
 {secciones.get('outro', '')}""".strip()
 
+# ==============================================================
+# 8. CONFIGURADOR DE INTENSIDAD Y RECURSOS LÍRICOS
+# ==============================================================
+def obtener_directriz_nivel_recursos(nivel: str, modo_estilo: str) -> str:
+    es_simple = "Simple" in modo_estilo
+    tono_vocabulario = (
+        "Usa vocabulario coloquial, callejero, de conversación real o pop urbano. Cero palabras pedantes de museo."
+        if es_simple else
+        "Usa metáforas cinematográficas, imágenes visuales elegantes y profundidad lírica poética."
+    )
+
+    if "1. Sutil" in nivel:
+        return f"""
+DOSIS DE RECURSOS LÍRICOS: NIVEL 1 — SUTIL / ATENUADO (MINIMALISTA)
+- Prioriza la transparencia, naturalidad absoluta y frases limpias.
+- {tono_vocabulario}
+- Asonancia vocálica suave interna para buen flow, pero CERO sobrecarga de juegos de palabras.
+- Máximo 1 zeugma o juego sutil en toda la canción si surge de forma 100% natural; si suena forzado, NO lo uses.
+"""
+    elif "2. Equilibrado" in nivel:
+        return f"""
+DOSIS DE RECURSOS LÍRICOS: NIVEL 2 — EQUILIBRADO / HITMAKER POP (ESTÁNDAR COMERCIAL)
+- El balance perfecto de la radio comercial: {tono_vocabulario}
+- Incluye 1 ZEUGMA brillante y memorable (un solo verbo que ata un objeto concreto y uno emocional, ej: "te llevaste las maletas y mi tranquilidad").
+- Incluye 1 ANTANACLASIS cotidiana (misma palabra repetida con doble sentido, ej: "me pediste tiempo y yo perdí mi tiempo").
+- Usa ANÁFORAS rítmicas al inicio de versos clave para clavar el tempo.
+- Cuida la ASONANCIA interna para que las líneas tengan cadencia suave al cantar.
+"""
+    else:  # Nivel 3 - Intenso
+        return f"""
+DOSIS DE RECURSOS LÍRICOS: NIVEL 3 — INTENSO / MÁXIMO INGENIO (BARRAS PESADAS)
+- Alta densidad de recursos líricos de élite. {tono_vocabulario}
+- ZEUGMAS marcados que generen punchlines de alto impacto.
+- ANTANACLASIS afiladas con juegos de palabras ingeniosos y dobles intenciones.
+- ANÁFORAS contundentes que repitan frases rítmicas al inicio de líneas en versos y pre-coros.
+- Rimas internas asonantes constantes para un flow hipnótico y técnico.
+"""
+
 def obtener_directriz_recurso_literario(recurso: str) -> str:
-    """Devuelve las instrucciones técnicas según el recurso poético seleccionado"""
     if "Personificación" in recurso:
         return (
-            "RECURSO POÉTICO OBLIGATORIO - PERSONIFICACIÓN (PROSOPOPEYA):\n"
+            "RECURSO POÉTICO DOMINANTE - PERSONIFICACIÓN (PROSOPOPEYA):\n"
             "- Dale vida, voluntad, intenciones y emociones humanas a objetos cotidianos y abstracciones.\n"
-            "- Haz que las cosas participen en la historia (ejemplo: la cama te interroga, el teléfono finge estar dormido, "
+            "- Haz que las cosas participen en la historia (la cama te interroga, el teléfono finge estar dormido, "
             "el reloj de la pared se burla del insomnio, las paredes aprendieron tu nombre, el silencio grita)."
         )
     elif "Oxímoron" in recurso:
         return (
-            "RECURSO POÉTICO OBLIGATORIO - OXÍMORON / PARADOJA:\n"
+            "RECURSO POÉTICO DOMINANTE - OXÍMORON / PARADOJA:\n"
             "- Une conceptos y palabras opuestas en los versos para generar tensión emocional profunda "
-            "(ejemplo: un silencio ensordecedor, una dulce herida, arder en el frío, mentiras sinceras, caricia amarga)."
+            "(un silencio ensordecedor, una dulce herida, arder en el frío, mentiras sinceras, caricia amarga)."
         )
     elif "Sinestesia" in recurso:
         return (
-            "RECURSO POÉTICO OBLIGATORIO - SINESTESIA SENSORIAL:\n"
-            "- Cruza y mezcla sentidos físicos en la lírica (ejemplo: probar el frío de tu voz, oír la mirada, "
+            "RECURSO POÉTICO DOMINANTE - SINESTESIA SENSORIAL:\n"
+            "- Cruza y mezcla sentidos físicos en la lírica (probar el frío de tu voz, oír la mirada, "
             "tocar la oscuridad, un perfume amargo, una luz que quema en silencio)."
         )
     elif "Hipérbole" in recurso:
         return (
-            "RECURSO POÉTICO OBLIGATORIO - HIPÉRBOLE ÉPICA:\n"
-            "- Usa exageraciones dramáticas poéticas de gran escala emocional (ejemplo: llorar un océano en tu honor, "
+            "RECURSO POÉTICO DOMINANTE - HIPÉRBOLE ÉPICA:\n"
+            "- Usa exageraciones dramáticas poéticas de gran escala emocional (llorar un océano en tu honor, "
             "tardar mil vidas en borrar tu olor, quemar el universo entero antes de pedir perdón)."
         )
     else:
         return "RECURSO POÉTICO: Lenguaje fluido, natural y directo sin artificios impuestos."
 
 # ==============================================================
-# 8. MOTOR QUIRÚRGICO DE REGENERACIÓN POR CAJÓN
+# 9. MOTOR QUIRÚRGICO DE REGENERACIÓN POR CAJÓN
 # ==============================================================
 def regenerar_seccion_especifica(
     clave_seccion: str,
@@ -339,6 +375,7 @@ def regenerar_seccion_especifica(
     rango_silabas: tuple,
     perspectiva_pov: str,
     recurso_literario: str,
+    nivel_recursos: str,
     api_key: str
 ) -> str:
     client = get_groq_client(api_key)
@@ -347,7 +384,6 @@ def regenerar_seccion_especifica(
     cancion_texto_completo = compilar_cancion_completa(cancion_actual, tipo_estructura)
     coro_actual = cancion_actual.get("chorus", "")
 
-    # Toggles activos
     toggle_pre = st.session_state.get("toggle_prechorus_repetir", False)
     toggle_cho = st.session_state.get("toggle_chorus_l1_l3", False)
 
@@ -377,7 +413,6 @@ def regenerar_seccion_especifica(
     else:
         directriz_intencion = "Genera una propuesta completamente FRESCA, NOVEDOSA y DIFERENTE pero fiel al hilo de la historia."
 
-    # Reglas específicas por sección / Toggles
     regla_especifica = ""
     if clave_seccion == "pre_chorus" and toggle_pre:
         regla_especifica = f"""
@@ -396,12 +431,12 @@ REGLA VITAL PARA [Chorus] (TOGGLE DE GANCHO SIMÉTRICO LÍNEA 1 Y 3 IDÉNTICAS):
 - La LÍNEA 1 y la LÍNEA 3 DEBEN SER LA MISMA FRASE GANCHO IDÉNTICA (terminando en la Palabra A).
 - ATENCIÓN - PROHIBICIÓN ESTRICTA: Las LÍNEAS 2 y 4 TIENEN TOTALMENTE PROHIBIDO terminar en la Palabra A o repetir la palabra final del gancho.
 - Las Líneas 2 y 4 deben rimar entre sí con una palabra y terminación fonética COMPLETAMENTE DIFERENTE (Palabra B).
-- Ejemplo de estructura correcta:
+- Ejemplo:
   Línea 1: Me quiebro antes de que tú me mires (termina en 'mires')
   Línea 2: Guardé el dolor en el rincón del frío (termina en 'frío')
   Línea 3: Me quiebro antes de que tú me mires (termina en 'mires')
   Línea 4: Ya no me ahogo en este amargo río (termina en 'río')
-- PROHIBIDO que las 4 líneas terminen con la misma palabra (como 'veas', 'veas', 'veas', 'veas').
+- PROHIBIDO que las 4 líneas terminen con la misma palabra.
 """
     elif clave_seccion == "post_chorus":
         regla_especifica = f"""
@@ -425,6 +460,7 @@ REGLA VITAL PARA [Chorus Final] (CIERRE CATÁRTICO INDEPENDIENTE):
         estilo_prompt = "ESTILO DESCRIPTIVO: Poético y cinematográfico. Usa imágenes sensoriales ricas (texturas, frío/calor, objetos, luces, sombras) y metáforas elegantes sin perder el ritmo cantable."
 
     directriz_poetica = obtener_directriz_recurso_literario(recurso_literario)
+    directriz_medidor = obtener_directriz_nivel_recursos(nivel_recursos, modo_estilo)
 
     prompt = f"""Eres un letrista y productor musical galardonado de élite.
 
@@ -443,6 +479,8 @@ Reescribe EXCLUSIVAMENTE esta sección con este objetivo:
 
 {directriz_poetica}
 
+{directriz_medidor}
+
 REGLAS DE ORO INQUEBRANTABLES:
 1. LONGITUD: {limite_lineas}.
 2. MÉTRICA: Cada verso debe tener rigurosamente entre {min_sil} y {max_sil} sílabas métricas reales.
@@ -459,7 +497,7 @@ REGLAS DE ORO INQUEBRANTABLES:
     return limpiar_versos(salida)
 
 # ==============================================================
-# 9. ADAPTACIÓN AL INGLÉS & SUNO (A DEMANDA)
+# 10. ADAPTACIÓN AL INGLÉS & SUNO (A DEMANDA)
 # ==============================================================
 def adaptar_cancion_al_ingles_y_produccion(
     secciones_es: dict,
@@ -504,7 +542,7 @@ FORMAT:
     return en_txt, prod_txt
 
 # ==============================================================
-# 10. BARRA LATERAL
+# 11. BARRA LATERAL
 # ==============================================================
 with st.sidebar:
     st.header("⚙️ Configuración")
@@ -535,7 +573,7 @@ with st.sidebar:
         st.rerun()
 
 # ==============================================================
-# 11. PANEL PRINCIPAL: LIENZO DE CREACIÓN
+# 12. PANEL PRINCIPAL: LIENZO DE CREACIÓN
 # ==============================================================
 st.title("🎵 Alquimia Lírica Pro")
 st.caption("Estudio Modular de Composición, Resonancia Hawkins y Recursos Poéticos")
@@ -608,7 +646,7 @@ if st.session_state.get("lluvia_ideas_activas"):
                     st.rerun()
 
 # ==============================================================
-# CONTROLES ARTÍSTICOS, MÉTRICA & RECURSOS LITERARIOS
+# CONTROLES ARTÍSTICOS, MÉTRICA & MEDIDOR DE RECURSOS
 # ==============================================================
 st.markdown("##### 🎛️ Dirección Artística & Recursos Poéticos")
 col_estruct, col_estilo, col_pov = st.columns(3)
@@ -686,6 +724,19 @@ with col_ritmo:
         ],
         index=0
     )
+
+# NUEVO MEDIDOR DE INTENSIDAD DE RECURSOS LÍRICOS
+nivel_recursos_sel = st.select_slider(
+    "🎚️ Medidor de Intensidad de Recursos Líricos (Zeugma, Antanaclasis, Anáfora, Asonancia):",
+    options=[
+        "1. Sutil (Atenuado / Minimalista)",
+        "2. Equilibrado (Hitmaker Pop)",
+        "3. Intenso (Máximo Ingenio / Barras)"
+    ],
+    value=st.session_state.get("nivel_recursos", "2. Equilibrado (Hitmaker Pop)"),
+    help="Controla la dosis de recursos líricos. Atenúalo si se siente sobrecargado o súbelo si quieres barras más pesadas e ingeniosas."
+)
+st.session_state["nivel_recursos"] = nivel_recursos_sel
 
 rango_silabas_sel = st.slider(
     "📏 Métrica por verso (Sílabas):",
@@ -776,6 +827,7 @@ ARQUITECTURA AVANZADA HITMAKER OBLIGATORIA:
                     estilo_prompt = "ESTILO DESCRIPTIVO: Poético y cinematográfico. Usa metáforas visuales ricas, texturas, objetos y atmósfera densa."
 
                 directriz_poetica_master = obtener_directriz_recurso_literario(recurso_poetico_sel)
+                directriz_medidor_master = obtener_directriz_nivel_recursos(nivel_recursos_sel, modo_estilo_sel)
 
                 prompt = f"""Eres un letrista y productor discográfico de nivel mundial.
 Compón una canción completa basada en:
@@ -788,6 +840,8 @@ Compón una canción completa basada en:
 {instruccion_secciones}
 
 {directriz_poetica_master}
+
+{directriz_medidor_master}
 
 REGLAS DE ORO OBLIGATORIAS:
 1. PROHIBIDA LA RIMA IDÉNTICA O MONORRIMA VAGA: En el coro con gancho simétrico, la Línea 1 y 3 son iguales, pero las Líneas 2 y 4 DEBEN terminar en palabras distintas con una rima propia. Prohibido terminar las 4 líneas con la misma palabra.
@@ -811,7 +865,7 @@ Entrega la canción estructurada con las etiquetas exactas de cada sección."""
                 st.error(f"Error al componer: {e}")
 
 # ==============================================================
-# 12. ESTUDIO MODULAR DE CAJONES
+# 13. ESTUDIO MODULAR DE CAJONES
 # ==============================================================
 if st.session_state.get("secciones_cancion"):
     secs = st.session_state["secciones_cancion"]
@@ -882,6 +936,7 @@ if st.session_state.get("secciones_cancion"):
                             rango_silabas=rango_silabas_sel,
                             perspectiva_pov=narrativa_pov_sel,
                             recurso_literario=recurso_poetico_sel,
+                            nivel_recursos=nivel_recursos_sel,
                             api_key=api_key_activa
                         )
                         st.session_state["secciones_cancion"][clave] = res
@@ -901,6 +956,7 @@ if st.session_state.get("secciones_cancion"):
                             rango_silabas=rango_silabas_sel,
                             perspectiva_pov=narrativa_pov_sel,
                             recurso_literario=recurso_poetico_sel,
+                            nivel_recursos=nivel_recursos_sel,
                             api_key=api_key_activa
                         )
                         st.session_state["secciones_cancion"][clave] = res
@@ -920,6 +976,7 @@ if st.session_state.get("secciones_cancion"):
                             rango_silabas=rango_silabas_sel,
                             perspectiva_pov=narrativa_pov_sel,
                             recurso_literario=recurso_poetico_sel,
+                            nivel_recursos=nivel_recursos_sel,
                             api_key=api_key_activa
                         )
                         st.session_state["secciones_cancion"][clave] = res

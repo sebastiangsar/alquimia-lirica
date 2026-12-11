@@ -68,6 +68,7 @@ ESTADOS_INICIALES = {
     "secciones_cancion": None,
     "letra_ingles_adaptada": None,
     "guia_produccion": None,
+    "lluvia_ideas_activas": None,
     "toggle_prechorus_repetir": False,
     "toggle_chorus_l1_l3": False
 }
@@ -148,7 +149,7 @@ def llamar_groq_dinamico(client, mensajes, temperature=0.6, json_mode=False):
     raise Exception(f"Falla con los modelos disponibles ({modelos}): {ultimo_err}")
 
 # ==============================================================
-# 6. MODULADOR HAWKINS EN VIVO
+# 6. MODULADOR HAWKINS & MOTOR DE LLUVIA DE 10 IDEAS
 # ==============================================================
 def transmutar_semilla_rapida(texto_base: str, frecuencia_num: int, api_key: str) -> str:
     if not api_key.strip() or not texto_base.strip():
@@ -168,6 +169,42 @@ PREMISA BASE:
         return limpio.replace('"', '').replace('\n', ' ')
     except Exception:
         return texto_base
+
+def generar_lluvia_10_ideas(tema_base: str, api_key: str):
+    """Genera 10 ángulos emocionales distintos basados en la escala Hawkins"""
+    client = get_groq_client(api_key)
+    prompt = f"""Eres un director creativo y compositor musical de élite.
+El usuario tiene esta idea o tema semilla:
+"{tema_base}"
+
+Tu misión es generar 10 ÁNGULOS EMOCIONALES Y NARRATIVOS TOTALMENTE DIFERENTES basados en el Mapa de Conciencia de David Hawkins.
+Cada idea debe ser una frase semilla corta, cantable, visceral y visual, con su respectiva frecuencia Hawkins.
+
+Responde ÚNICAMENTE con un objeto JSON con una clave "ideas" que contenga un arreglo de 10 objetos con esta estructura:
+{{
+  "ideas": [
+    {{"titulo": "🔥 Despecho & Cobro", "frase": "frase cantable aquí", "frecuencia": 150, "emocion": "Ira"}},
+    {{"titulo": "💔 El Vacío", "frase": "frase cantable aquí", "frecuencia": 75, "emocion": "Duelo"}},
+    {{"titulo": "🦁 Empoderamiento", "frase": "frase cantable aquí", "frecuencia": 200, "emocion": "Coraje"}},
+    {{"titulo": "⛓️ Remordimiento", "frase": "frase cantable aquí", "frecuencia": 30, "emocion": "Culpa"}},
+    {{"titulo": "🍸 Escape Nocturno", "frase": "frase cantable aquí", "frecuencia": 125, "emocion": "Deseo"}},
+    {{"titulo": "🕊️ Cierre en Paz", "frase": "frase cantable aquí", "frecuencia": 350, "emocion": "Aceptación"}},
+    {{"titulo": "👁️ Detalle Cinematográfico", "frase": "frase cantable aquí", "frecuencia": 100, "emocion": "Miedo"}},
+    {{"titulo": "🎭 Falsa Indiferencia", "frase": "frase cantable aquí", "frecuencia": 50, "emocion": "Apatía"}},
+    {{"titulo": "🎙️ Storytime Íntimo", "frase": "frase cantable aquí", "frecuencia": 400, "emocion": "Razón"}},
+    {{"titulo": "✨ Trascendencia", "frase": "frase cantable aquí", "frecuencia": 500, "emocion": "Amor"}}
+  ]
+}}"""
+
+    res, _ = llamar_groq_dinamico(client, [{"role": "user", "content": prompt}], temperature=0.7, json_mode=True)
+    limpio = re.sub(r'<think>.*?</think>', '', res, flags=re.DOTALL).strip()
+    data = json.loads(limpio)
+    if isinstance(data, dict) and "ideas" in data:
+        return data["ideas"]
+    elif isinstance(data, list):
+        return data
+    else:
+        return list(data.values())[0]
 
 # ==============================================================
 # 7. PARSER Y COMPILADOR SEGÚN ESTRUCTURA EXACTA
@@ -258,6 +295,36 @@ def compilar_cancion_completa(secciones: dict, tipo_estructura: str) -> str:
 [Outro]
 {secciones.get('outro', '')}""".strip()
 
+def obtener_directriz_recurso_literario(recurso: str) -> str:
+    """Devuelve las instrucciones técnicas según el recurso poético seleccionado"""
+    if "Personificación" in recurso:
+        return (
+            "RECURSO POÉTICO OBLIGATORIO - PERSONIFICACIÓN (PROSOPOPEYA):\n"
+            "- Dale vida, voluntad, intenciones y emociones humanas a objetos cotidianos y abstracciones.\n"
+            "- Haz que las cosas participen en la historia (ejemplo: la cama te interroga, el teléfono finge estar dormido, "
+            "el reloj de la pared se burla del insomnio, las paredes aprendieron tu nombre, el silencio grita)."
+        )
+    elif "Oxímoron" in recurso:
+        return (
+            "RECURSO POÉTICO OBLIGATORIO - OXÍMORON / PARADOJA:\n"
+            "- Une conceptos y palabras opuestas en los versos para generar tensión emocional profunda "
+            "(ejemplo: un silencio ensordecedor, una dulce herida, arder en el frío, mentiras sinceras, caricia amarga)."
+        )
+    elif "Sinestesia" in recurso:
+        return (
+            "RECURSO POÉTICO OBLIGATORIO - SINESTESIA SENSORIAL:\n"
+            "- Cruza y mezcla sentidos físicos en la lírica (ejemplo: probar el frío de tu voz, oír la mirada, "
+            "tocar la oscuridad, un perfume amargo, una luz que quema en silencio)."
+        )
+    elif "Hipérbole" in recurso:
+        return (
+            "RECURSO POÉTICO OBLIGATORIO - HIPÉRBOLE ÉPICA:\n"
+            "- Usa exageraciones dramáticas poéticas de gran escala emocional (ejemplo: llorar un océano en tu honor, "
+            "tardar mil vidas en borrar tu olor, quemar el universo entero antes de pedir perdón)."
+        )
+    else:
+        return "RECURSO POÉTICO: Lenguaje fluido, natural y directo sin artificios impuestos."
+
 # ==============================================================
 # 8. MOTOR QUIRÚRGICO DE REGENERACIÓN POR CAJÓN
 # ==============================================================
@@ -271,6 +338,7 @@ def regenerar_seccion_especifica(
     rima_esquema: str,
     rango_silabas: tuple,
     perspectiva_pov: str,
+    recurso_literario: str,
     api_key: str
 ) -> str:
     client = get_groq_client(api_key)
@@ -356,6 +424,8 @@ REGLA VITAL PARA [Chorus Final] (CIERRE CATÁRTICO INDEPENDIENTE):
     else:
         estilo_prompt = "ESTILO DESCRIPTIVO: Poético y cinematográfico. Usa imágenes sensoriales ricas (texturas, frío/calor, objetos, luces, sombras) y metáforas elegantes sin perder el ritmo cantable."
 
+    directriz_poetica = obtener_directriz_recurso_literario(recurso_literario)
+
     prompt = f"""Eres un letrista y productor musical galardonado de élite.
 
 CANCIÓN ACTUAL COMPLETA (CONTEXTO GENERAL):
@@ -371,11 +441,12 @@ Reescribe EXCLUSIVAMENTE esta sección con este objetivo:
 
 {regla_especifica}
 
+{directriz_poetica}
+
 REGLAS DE ORO INQUEBRANTABLES:
 1. LONGITUD: {limite_lineas}.
 2. MÉTRICA: Cada verso debe tener rigurosamente entre {min_sil} y {max_sil} sílabas métricas reales.
-3. RIMA: Esquema {rima_esquema}. 
-   - PROHIBIDA LA MONORRIMA O RIMA IDÉNTICA EN TODAS LAS LÍNEAS: Si las líneas 1 y 3 son iguales, las líneas 2 y 4 DEBEN terminar en palabras distintas con rima propia.
+3. RIMA: Esquema {rima_esquema} (salvo donde los toggles de repetición ordenen igualdad de frases A-B-A-B o 1-3).
    - Prohibido repetir palabras finales innecesariamente fuera de la regla asignada.
 4. PERSPECTIVA: Mantén firme la perspectiva {perspectiva_pov}.
 5. PROHIBIDAS LAS ACOTACIONES TEATRALES: Cero indicaciones como "(con furia)", "(grito desgarrado)". Solo coros cantables secundarios como "(oh-oh)" o "(ya no más)".
@@ -467,16 +538,17 @@ with st.sidebar:
 # 11. PANEL PRINCIPAL: LIENZO DE CREACIÓN
 # ==============================================================
 st.title("🎵 Alquimia Lírica Pro")
-st.caption("Estudio Modular de Composición, Resonancia Hawkins y Métrica Silábica")
+st.caption("Estudio Modular de Composición, Resonancia Hawkins y Recursos Poéticos")
 
-col_top_a, col_top_b = st.columns([2, 1])
+col_top_a, col_top_b, col_top_c = st.columns([1.6, 1.2, 1.2])
 with col_top_a:
     st.markdown("#### ✍️ Semilla de Inspiración")
 with col_top_b:
-    if st.button("🎲 Sorpréndeme con una Idea"):
+    if st.button("🎲 Sorpréndeme"):
         idea_sel, frec_sel = random.choice(IDEAS_COTIDIANAS)
         st.session_state["historia_base"] = idea_sel
         st.session_state["slider_hawkins"] = frec_sel
+        st.session_state["lluvia_ideas_activas"] = None
         if api_key_activa:
             with st.spinner("Creando semilla emocional..."):
                 frase_mutada = transmutar_semilla_rapida(idea_sel, frec_sel, api_key_activa)
@@ -484,21 +556,61 @@ with col_top_b:
         else:
             st.session_state["texto_input"] = idea_sel
         st.rerun()
+with col_top_c:
+    btn_lluvia = st.button("💡 Lluvia de 10 Ideas", help="Genera 10 ángulos emocionales distintos de tu tema en la escala Hawkins")
 
 texto_actual = st.text_area(
     "Escribe tu idea/historia o pega versos para componer:",
     value=st.session_state["texto_input"],
-    height=100,
-    placeholder="Ej: Empaqué mis cosas y salí sin decir nada... o describe tu conflicto aquí..."
+    height=90,
+    placeholder="Ej: Me bloqueó de todas las redes después de 3 años juntos... o escribe tu historia aquí..."
 )
 st.session_state["texto_input"] = texto_actual
 if texto_actual.strip() and not st.session_state["historia_base"]:
     st.session_state["historia_base"] = texto_actual.strip()
 
+# DISPARADOR DE LA LLUVIA DE 10 IDEAS
+if btn_lluvia:
+    tema_para_lluvia = st.session_state["texto_input"].strip()
+    if not api_key_activa:
+        st.error("⚠️ Ingresa tu Groq API Key en la barra lateral.")
+    elif not tema_para_lluvia:
+        st.warning("Escribe primero un tema o palabra en el cajón superior para generar los 10 ángulos.")
+    else:
+        with st.spinner("Diseñando 10 ángulos psicológicos en la escala de Hawkins..."):
+            try:
+                ideas_gen = generar_lluvia_10_ideas(tema_para_lluvia, api_key_activa)
+                st.session_state["lluvia_ideas_activas"] = ideas_gen
+            except Exception as e:
+                st.error(f"Error al generar la lluvia de ideas: {e}")
+
+# DESPLIEGUE DEL PANEL INTERACTIVO DE 10 IDEAS
+if st.session_state.get("lluvia_ideas_activas"):
+    with st.container(border=True):
+        st.markdown("##### 💡 10 Ángulos Psicológicos para tu Canción (Haz clic para usar):")
+        for idx, item in enumerate(st.session_state["lluvia_ideas_activas"]):
+            c_info, c_btn = st.columns([4, 1.2])
+            with c_info:
+                frec_num = item.get("frecuencia", 200)
+                color_h = HAWKINS_SCALE.get(frec_num, {}).get("color", "#38bdf8")
+                st.markdown(
+                    f"<b>{idx+1}. {item.get('titulo', '')}</b> "
+                    f"<span style='background-color:{color_h}; color:white; padding:1px 6px; border-radius:6px; font-size:11px;'>Hawkins {frec_num}</span><br>"
+                    f"<span style='color:#e2e8f0; font-size:13px;'>«{item.get('frase', '')}»</span>", 
+                    unsafe_allow_html=True
+                )
+            with c_btn:
+                if st.button("👉 Usar esta", key=f"btn_idea_{idx}", use_container_width=True):
+                    st.session_state["texto_input"] = item.get("frase", "")
+                    st.session_state["historia_base"] = item.get("frase", "")
+                    st.session_state["slider_hawkins"] = item.get("frecuencia", 200)
+                    st.session_state["lluvia_ideas_activas"] = None
+                    st.rerun()
+
 # ==============================================================
-# CONTROLES ARTÍSTICOS & SELECTOR REAL DE ESTRUCTURA
+# CONTROLES ARTÍSTICOS, MÉTRICA & RECURSOS LITERARIOS
 # ==============================================================
-st.markdown("##### 🎛️ Dirección Artística & Métrica")
+st.markdown("##### 🎛️ Dirección Artística & Recursos Poéticos")
 col_estruct, col_estilo, col_pov = st.columns(3)
 
 with col_estruct:
@@ -522,7 +634,7 @@ with col_estilo:
             "Descriptivo (Poético / Cinematográfico)"
         ],
         index=0,
-        help="Simple usa palabras de todos los días. Descriptivo crea imágenes sensoriales poéticas."
+        help="Simple usa palabras de la vida diaria. Descriptivo crea imágenes sensoriales poéticas."
     )
 
 with col_pov:
@@ -538,16 +650,20 @@ with col_pov:
         index=0
     )
 
-col_silabas, col_rima, col_ritmo = st.columns([1, 1, 1])
+col_recurso, col_rima, col_ritmo = st.columns([1.2, 1, 1])
 
-with col_silabas:
-    rango_silabas_sel = st.slider(
-        "📏 Métrica por verso (Sílabas):",
-        min_value=5,
-        max_value=16,
-        value=(7, 12),
-        step=1,
-        help="Garantiza que todas las líneas se mantengan en este rango de sílabas para una cuadratura musical precisa."
+with col_recurso:
+    recurso_poetico_sel = st.selectbox(
+        "🎨 Recurso Poético Dominante:",
+        options=[
+            "🎭 Personificación (Objetos y abstracciones cobran vida)",
+            "⚡ Oxímoron / Paradoja (Choque de ideas opuestas)",
+            "👁️ Sinestesia Sensorial (Cruce de sentidos: oír luces, probar frío)",
+            "💥 Hipérbole Épica (Exageración dramática de gran escala)",
+            "🍃 Libre / Ninguno (Fluidez natural sin artificios)"
+        ],
+        index=0,
+        help="La personificación hace que la cama interrogue, el teléfono finja o el silencio grite."
     )
 
 with col_rima:
@@ -570,6 +686,15 @@ with col_ritmo:
         ],
         index=0
     )
+
+rango_silabas_sel = st.slider(
+    "📏 Métrica por verso (Sílabas):",
+    min_value=5,
+    max_value=16,
+    value=(7, 12),
+    step=1,
+    help="Garantiza que todas las líneas se mantengan en este rango de sílabas para una cuadratura musical precisa."
+)
 
 # SLIDER HAWKINS MODULADOR
 st.markdown("---")
@@ -650,6 +775,8 @@ ARQUITECTURA AVANZADA HITMAKER OBLIGATORIA:
                 else:
                     estilo_prompt = "ESTILO DESCRIPTIVO: Poético y cinematográfico. Usa metáforas visuales ricas, texturas, objetos y atmósfera densa."
 
+                directriz_poetica_master = obtener_directriz_recurso_literario(recurso_poetico_sel)
+
                 prompt = f"""Eres un letrista y productor discográfico de nivel mundial.
 Compón una canción completa basada en:
 - IDEA: "{texto_base}"
@@ -659,6 +786,8 @@ Compón una canción completa basada en:
 - {estilo_prompt}
 
 {instruccion_secciones}
+
+{directriz_poetica_master}
 
 REGLAS DE ORO OBLIGATORIAS:
 1. PROHIBIDA LA RIMA IDÉNTICA O MONORRIMA VAGA: En el coro con gancho simétrico, la Línea 1 y 3 son iguales, pero las Líneas 2 y 4 DEBEN terminar en palabras distintas con una rima propia. Prohibido terminar las 4 líneas con la misma palabra.
@@ -752,6 +881,7 @@ if st.session_state.get("secciones_cancion"):
                             rima_esquema=rima_sel,
                             rango_silabas=rango_silabas_sel,
                             perspectiva_pov=narrativa_pov_sel,
+                            recurso_literario=recurso_poetico_sel,
                             api_key=api_key_activa
                         )
                         st.session_state["secciones_cancion"][clave] = res
@@ -770,6 +900,7 @@ if st.session_state.get("secciones_cancion"):
                             rima_esquema=rima_sel,
                             rango_silabas=rango_silabas_sel,
                             perspectiva_pov=narrativa_pov_sel,
+                            recurso_literario=recurso_poetico_sel,
                             api_key=api_key_activa
                         )
                         st.session_state["secciones_cancion"][clave] = res
@@ -788,6 +919,7 @@ if st.session_state.get("secciones_cancion"):
                             rima_esquema=rima_sel,
                             rango_silabas=rango_silabas_sel,
                             perspectiva_pov=narrativa_pov_sel,
+                            recurso_literario=recurso_poetico_sel,
                             api_key=api_key_activa
                         )
                         st.session_state["secciones_cancion"][clave] = res
